@@ -1,0 +1,2241 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ValuArt - Inspiración & Arte</title>
+
+  <!-- ÍCONO DE LA PESTAÑA DEL NAVEGADOR (FAVICON) -->
+  <link rel="icon" type="image/png" href="logos/logo.PNG">
+
+  <!-- TAILWIND CSS & CONFIGURACIÓN DE COLORES -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#fff1f5',
+              100: '#ffe4ed',
+              200: '#fecddb',
+              500: '#F383A7',
+              600: '#e05984',
+              700: '#c83b68',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- ICONOS FONT AWESOME -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- ESTILOS PERSONALIZADOS -->
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* ANIMACIÓN MENÚ HAMBURGUESA */
+    .bar {
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+    }
+    .menu-open .bar-top {
+      transform: translateY(8px) rotate(45deg);
+    }
+    .menu-open .bar-middle {
+      opacity: 0;
+      transform: translateX(-10px);
+    }
+    .menu-open .bar-bottom {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+
+    #mobileMenu {
+      transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease-in-out;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+    }
+    #mobileMenu.active {
+      max-height: 460px;
+      opacity: 1;
+    }
+
+    /* BOTONES DE NAVEGACIÓN SUPERIOR */
+    .nav-pill-btn {
+      background: linear-gradient(135deg, rgba(255, 241, 245, 0.9) 0%, rgba(254, 205, 219, 0.4) 50%, rgba(255, 255, 255, 0.95) 100%);
+      border: 1px solid rgba(243, 131, 167, 0.35);
+      backdrop-filter: blur(6px);
+      letter-spacing: 0.03em;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .nav-pill-btn:hover {
+      background: linear-gradient(135deg, rgba(254, 205, 219, 0.7) 0%, rgba(255, 241, 245, 0.95) 100%);
+      border-color: rgba(243, 131, 167, 0.65);
+      color: #e05984;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px -3px rgba(243, 131, 167, 0.25);
+    }
+
+    /* BOTÓN ROSADO PRINCIPAL */
+    .btn-brand-pink {
+      background: linear-gradient(135deg, #F383A7 0%, #e05984 55%, #f79ab8 100%);
+      box-shadow: 0 6px 16px -2px rgba(243, 131, 167, 0.45);
+      transition: all 0.3s ease;
+    }
+    .btn-brand-pink:hover {
+      background: linear-gradient(135deg, #e05984 0%, #F383A7 60%, #fecddb 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px -1px rgba(243, 131, 167, 0.55);
+    }
+
+    /* CÍRCULO DEL LOGO PRINCIPAL CON FONDO ROSADO DESVANECIDO */
+    .hero-logo-circle {
+      background: radial-gradient(circle at center, #fff9fb 0%, #ffe6ef 58%, #fecddb 100%);
+      box-shadow:
+        inset 0 0 26px rgba(243, 131, 167, 0.35),
+        0 20px 35px -10px rgba(243, 131, 167, 0.35);
+    }
+    .hero-logo-blend {
+      mix-blend-mode: multiply;
+      -webkit-mask-image: radial-gradient(circle, #000000 48%, transparent 68%);
+      mask-image: radial-gradient(circle, #000000 48%, transparent 68%);
+    }
+
+    /* BURBUJAS DE CATEGORÍA */
+    .story-ring {
+      background: linear-gradient(135deg, #F383A7 0%, #fca5a5 50%, #ffffff 100%);
+      padding: 2.5px;
+      border-radius: 9999px;
+      box-shadow: 0 8px 20px -3px rgba(243, 131, 167, 0.5);
+      transition: all 0.3s ease;
+    }
+    .story-btn:hover .story-ring,
+    .story-btn.active-cat .story-ring {
+      transform: scale(1.08);
+      box-shadow: 0 12px 25px -2px rgba(243, 131, 167, 0.85);
+    }
+    .cat-icon {
+      color: #C8748E;
+      transition: color 0.3s ease;
+    }
+    .story-btn:hover .cat-icon,
+    .story-btn.active-cat .cat-icon {
+      color: #F383A7;
+    }
+    .story-btn.active-cat span.cat-label {
+      color: #F383A7 !important;
+      font-weight: 800;
+    }
+
+    /* NITIDEZ PARA FOTOS COMPLETAS */
+    .product-photo-crisp {
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: high-quality;
+    }
+
+    /* ANIMACIÓN DE ENTRADA DE TARJETAS */
+    .fade-in-card {
+      animation: fadeInCard 0.35s ease-out forwards;
+    }
+    @keyframes fadeInCard {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#FFF9FA] text-gray-800 font-sans antialiased selection:bg-brand-500 selection:text-white overflow-x-hidden">
+
+  <!-- DEGRADADO ROSA SUPERIOR -->
+  <div class="fixed top-0 left-0 right-0 h-36 md:h-48 bg-gradient-to-b from-brand-500/25 via-brand-500/10 to-transparent pointer-events-none z-30"></div>
+
+  <!-- FONDO BORROSO AL ABRIR MENÚ MÓVIL -->
+  <div id="menuBackdrop" onclick="toggleMenu()" class="fixed inset-0 z-40 bg-[#1F0710]/30 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 md:hidden"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. BARRA DE NAVEGACIÓN                                                -->
+  <!-- ===================================================================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-brand-100/60 backdrop-blur-md bg-white/85">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between">
+      
+      <!-- LOGO -->
+      <a href="#inicio" class="flex items-center gap-2.5 group">
+        <div class="relative w-12 h-12 md:w-16 md:h-16 bg-gradient-to-br from-white via-brand-50 to-brand-100/70 rounded-2xl p-1.5 border-2 border-brand-200 shadow-md shadow-brand-500/15 flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-105">
+          <img src="logos/logo.PNG" alt="ValuArt Logo" class="w-full h-full object-contain mix-blend-multiply">
+        </div>
+        <span class="font-bold text-lg md:text-xl text-gray-800 tracking-tight">Valu<span class="text-brand-500">Art</span></span>
+      </a>
+
+      <!-- MENÚ DESKTOP -->
+      <nav class="hidden md:flex items-center gap-2.5">
+        <a href="#inicio" class="nav-pill-btn px-5 py-2 rounded-full text-xs font-bold text-gray-700 uppercase">Inicio</a>
+        <a href="#categorias" class="nav-pill-btn px-5 py-2 rounded-full text-xs font-bold text-gray-700 uppercase">Categorías</a>
+        <a href="#catalogo" class="nav-pill-btn px-5 py-2 rounded-full text-xs font-bold text-gray-700 uppercase">Catálogo</a>
+        <a href="#contacto" class="nav-pill-btn px-5 py-2 rounded-full text-xs font-bold text-gray-700 uppercase">Contacto</a>
+      </nav>
+
+      <!-- BOTONES ACCIÓN DESKTOP -->
+      <div class="hidden md:flex items-center gap-2.5">
+        <a href="https://www.instagram.com/valuart_04?cnvx=MXh4cGp4ZnpwYXBreg==" target="_blank" rel="noopener noreferrer" aria-label="Instagram ValuArt" class="w-10 h-10 rounded-full bg-brand-50 hover:bg-brand-100 border border-brand-200 text-brand-600 flex items-center justify-center transition-transform hover:scale-105">
+          <i class="fab fa-instagram text-lg"></i>
+        </a>
+        <a href="https://api.whatsapp.com/send?phone=573332564955&text=Hola%20ValuArt,%20me%20gustar%C3%ADa%20informaci%C3%B3n" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 btn-brand-pink text-white font-semibold px-5 py-2 rounded-full text-sm">
+          <i class="fab fa-whatsapp text-base"></i>
+          <span>Contactar</span>
+        </a>
+      </div>
+
+      <!-- BOTONES ACCIÓN MÓVIL -->
+      <div class="flex md:hidden items-center gap-2">
+        <a href="https://www.instagram.com/valuart_04?cnvx=MXh4cGp4ZnpwYXBreg==" target="_blank" rel="noopener noreferrer" aria-label="Instagram ValuArt" class="w-10 h-10 rounded-xl bg-brand-50 border border-brand-200 text-brand-600 flex items-center justify-center shadow-sm active:scale-95 transition-transform">
+          <i class="fab fa-instagram text-lg"></i>
+        </a>
+        <button id="menuBtn" aria-label="Abrir menú" class="relative w-11 h-11 bg-brand-500 hover:bg-brand-600 text-white rounded-xl shadow-md flex flex-col justify-center items-center gap-[6px] p-2.5 focus:outline-none transition-colors">
+          <span class="bar bar-top w-6 h-[2.5px] bg-white rounded-full"></span>
+          <span class="bar bar-middle w-6 h-[2.5px] bg-white rounded-full"></span>
+          <span class="bar bar-bottom w-6 h-[2.5px] bg-white rounded-full"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MENÚ DESPLEGABLE MÓVIL -->
+    <div id="mobileMenu" class="md:hidden bg-[#FFF5F8] border-b border-brand-200 shadow-2xl">
+      <div class="px-5 py-5 flex flex-col gap-3 text-base font-medium text-gray-700">
+        <a href="#inicio" onclick="toggleMenu()" class="flex items-center gap-3 py-2 text-brand-700 font-semibold border-b border-brand-100">
+          <i class="fas fa-home w-5 text-brand-500"></i> Inicio
+        </a>
+        <a href="#categorias" onclick="toggleMenu()" class="flex items-center gap-3 py-2 hover:text-brand-500 border-b border-brand-100">
+          <i class="fas fa-th-large w-5 text-brand-500"></i> Categorías
+        </a>
+        <a href="#catalogo" onclick="toggleMenu(); setTimeout(() => document.getElementById('searchInput').focus(), 400);" class="flex items-center gap-3 py-2 hover:text-brand-500 border-b border-brand-100">
+          <i class="fas fa-search w-5 text-brand-500"></i> Buscar Productos
+        </a>
+        <a href="https://www.instagram.com/valuart_04?cnvx=MXh4cGp4ZnpwYXBreg==" target="_blank" rel="noopener noreferrer" onclick="toggleMenu()" class="flex items-center gap-3 py-2 hover:text-brand-500 border-b border-brand-100">
+          <i class="fab fa-instagram w-5 text-brand-500"></i> Instagram (@valuart_04)
+        </a>
+        <a href="https://api.whatsapp.com/send?phone=573332564955&text=Hola%20ValuArt,%20deseo%20hacer%20un%20pedido" target="_blank" rel="noopener noreferrer" class="mt-1 w-full bg-brand-500 text-white text-center py-3 rounded-xl font-semibold shadow-md flex items-center justify-center gap-2">
+          <i class="fab fa-whatsapp text-xl"></i> Escribir al WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. SECCIÓN PORTADA / HÉROE                                            -->
+  <!-- ===================================================================== -->
+  <section id="inicio" class="relative pt-24 pb-12 md:pt-36 md:pb-20 px-4 flex flex-col items-center justify-center overflow-hidden min-h-[520px] md:min-h-[620px]">
+    <div class="absolute inset-0 z-0">
+      <img src="portada/portada.PNG" alt="Portada ValuArt Fondo" class="w-full h-full object-cover object-center scale-105 opacity-90 filter brightness-95">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#FFF9FA]/40 via-[#FFF9FA]/25 to-[#FFF9FA] backdrop-blur-[2px]"></div>
+    </div>
+
+    <div class="max-w-4xl w-full mx-auto text-center space-y-4 md:space-y-6 relative z-10">
+      
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 md:px-6 md:py-2 rounded-full bg-white/75 text-brand-700 text-xs md:text-sm font-semibold tracking-wide shadow-lg shadow-brand-500/10 backdrop-blur-md">
+        <i class="fas fa-sparkles text-brand-500"></i> Inspiración & Arte Hecho a Mano
+      </div>
+
+      <!-- LOGO CIRCULAR CON FONDO ROSADO DESVANECIDO SIN BORDES CUADRADOS -->
+      <div class="flex justify-center my-2">
+        <div class="relative group">
+          <div class="absolute -inset-1.5 bg-gradient-to-r from-brand-500 via-pink-400 to-amber-300 rounded-full blur opacity-75 group-hover:opacity-100 transition duration-500"></div>
+          <div class="relative w-36 h-36 sm:w-44 sm:h-44 md:w-56 md:h-56 hero-logo-circle rounded-full p-2 sm:p-3 flex items-center justify-center border-4 border-white overflow-hidden transform group-hover:scale-105 transition-all duration-500">
+            <img src="logos/logo.PNG" alt="Logo ValuArt Grande" class="w-full h-full object-contain hero-logo-blend">
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white/70 backdrop-blur-md p-6 sm:p-8 md:p-10 rounded-3xl md:rounded-[2.5rem] border border-white/80 shadow-2xl shadow-brand-500/15 max-w-2xl mx-auto ring-1 ring-brand-500/15">
+        <p class="text-gray-800 text-sm sm:text-base md:text-lg font-medium leading-relaxed">
+          Creamos detalles inolvidables hechos a mano: <strong class="text-brand-600 font-bold">Anchetas personalizadas</strong>, <strong class="text-brand-600 font-bold">Desayunos sorpresa</strong>, <strong class="text-brand-600 font-bold">Rosas eternas</strong>, <strong class="text-brand-600 font-bold">Álbumes y Sublimación</strong> con el toque único que mereces.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-5">
+          <a href="https://api.whatsapp.com/send?phone=573332564955&text=Hola%20ValuArt,%20quiero%20un%20pedido%20personalizado" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto btn-brand-pink text-white font-semibold px-7 py-3.5 rounded-full flex items-center justify-center gap-2 text-sm md:text-base">
+            <i class="fab fa-whatsapp text-xl"></i>
+            <span>Hacer Pedido Personalizado</span>
+          </a>
+          <a href="#catalogo" class="w-full sm:w-auto bg-white/95 hover:bg-white text-gray-800 font-semibold px-7 py-3.5 rounded-full border border-brand-200 shadow-sm transition-all text-center text-sm md:text-base">
+            Ver Catálogo
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. SECCIÓN CATEGORÍAS (11 CATEGORÍAS + TODOS)                         -->
+  <!-- ===================================================================== -->
+  <section id="categorias" class="relative py-12 md:py-16 border-y border-brand-200/40 overflow-hidden bg-[#1F0710]">
+    
+    <!-- VIDEO DE FONDO -->
+    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+      <video autoplay loop muted playsinline class="w-full h-full object-cover object-center opacity-60 filter brightness-110 contrast-105">
+        <source src="video/video.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <!-- AURAS DE LUZ ROSADA -->
+    <div class="absolute inset-0 z-0 pointer-events-none">
+      <div class="absolute -top-24 left-1/4 w-96 h-96 bg-brand-500/35 rounded-full blur-3xl"></div>
+      <div class="absolute -bottom-24 right-1/4 w-96 h-96 bg-pink-600/30 rounded-full blur-3xl"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-56 bg-gradient-to-r from-brand-500/20 via-pink-400/25 to-brand-500/20 blur-2xl"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-[#1F0710]/75 via-[#1F0710]/40 to-[#1F0710]/80"></div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 relative z-10">
+      
+      <div class="flex items-center justify-center gap-3 mb-7 md:mb-10">
+        <span class="w-10 md:w-12 h-[1.5px] bg-gradient-to-r from-transparent via-brand-500 to-transparent"></span>
+        <h2 class="text-center text-xs md:text-sm font-bold uppercase tracking-widest text-pink-100 drop-shadow-md">
+          FILTRAR POR CATEGORÍA
+        </h2>
+        <span class="w-10 md:w-12 h-[1.5px] bg-gradient-to-r from-transparent via-brand-500 to-transparent"></span>
+      </div>
+
+      <!-- CUADRÍCULA DE CATEGORÍAS -->
+      <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-y-5 sm:gap-y-7 gap-x-2 sm:gap-x-4 justify-items-center">
+        
+        <button onclick="filterCategory('todos', this)" class="story-btn active-cat flex flex-col items-center gap-2 cursor-pointer group focus:outline-none">
+          <div class="story-ring">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] bg-white/95 rounded-full flex items-center justify-center border-2 border-white shadow-xl">
+              <i class="fas fa-border-all cat-icon text-lg md:text-xl"></i>
+            </div>
+          </div>
+          <span class="cat-label text-[10px] sm:text-xs font-bold text-white tracking-tight text-center drop-shadow-md leading-tight">TODOS</span>
+        </button>
+
+        <button onclick="filterCategory('albumes', this)" class="story-btn flex flex-col items-center gap-2 cursor-pointer group focus:outline-none">
+          <div class="story-ring">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] bg-white/95 rounded-full flex items-center justify-center border-2 border-white shadow-xl">
+              <i class="fas fa-book-open cat-icon text-lg md:text-xl"></i>
+            </div>
+          </div>
+          <span class="cat-label text-[10px] sm:text-xs font-bold text-white tracking-tight text-center drop-shadow-md leading-tight">ÁLBUMES</span>
+        </button>
+
+        <button onclick="filterCategory('anchetas', this)" class="story-btn flex flex-col items-center gap-2 cursor-pointer group focus:outline-none">
+          <div class="story-ring">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] bg-white/95 rounded-full flex items-center justify-center border-2 border-white shadow-xl">
+              <i class="fas fa-gift cat-icon text-lg md:text-xl"></i>
+            </div>
+          </div>
+          <span class="cat-label text-[10px] sm:text-xs font-bold text-white tracking-tight text-center drop-shadow-md leading-tight">ANCHETAS</span>
+        </button>
+
+        <button onclick="filterCategory('desayunos', this)" class="story-btn flex flex-col items-center gap-2 cursor-pointer group focus:outline-none">
+          <div class="story-ring">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] bg-white/95 rounded-full flex items-center justify-center border-2 border-white shadow-xl">
+              <i class="fas fa-utensils cat-icon text-lg md:text-xl"></i>
+            </div>
+          </div>
+          <span class="cat-label text-[10px] sm:text-xs font-bold text-white tracking-tight text-center drop-shadow-md leading-tight">DESAYUNOS</span>
+        </button>
+
+        <button onclick="filterCategory('cajitas', this)" class="story-btn flex flex-col items-center gap-2 cursor-pointer group focus:outline-none">
+          <div class="story-ring">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] bg-white/95 rounded-full flex items-center justify-center border-2 border-white shadow-xl">
+              <i class="fas fa-box-open cat-icon text-lg md:text-xl"></i>
+            </div>
+          </div>
+          <span class="cat-label text-[10px] sm:text-xs font-bold text-white tracking-tight text-center drop-shadow-md leading-tight">CAJITAS</span>
+        </button>
+
+        <button onclick="filterCategory('etiquetas', this)" class="story-btn flex flex-col items-center gap-2 cursor-pointer group focus:outline-none">
+          <div class="story-ring">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] bg-white/95 rounded-full flex items-center justify-center border-2 border-white shadow-xl">
+              <i class="fas fa-tags cat-icon text-lg md:text-xl"></i>
+            </div>
+          </div>
+          <span class="cat-label text-[10px] sm:text-xs font-bold text-white tracking-tight text-center drop-shadow-md leading-tight">ETIQUETAS</span>
+        </button>
+
+        <button onclick="filterCategory('fotos', this)" class="story-btn flex flex-col items-center gap-2 cursor-pointer group focus:outline-none">
+          <div class="story-ring">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] bg-white/95 rounded-full flex items-center justify-center border-2 border-white shadow-xl">
+              <i class="fas fa-camera-retro cat-icon text-lg md:text-xl"></i>
+            </div>
+          </div>
+          <span class="cat-label text-[10px] sm:text-xs font-bold text-white tracking-tight text-center drop-shadow-md leading-tight">FOTOS REVELADAS</span>
+        </button>
+
+        <button onclick="filterCategory('girasoles', this)" class="story-btn flex flex-col items-center gap-2 cursor-pointer group focus:outline-none">
+          <div class="story-ring">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] bg-white/95 rounded-full flex items-center justify-center border-2 border-white shadow-xl">
+              <i class="fas fa-sun cat-icon text-lg md:text-xl"></i>
+            </div>
+          </div>
+          <span class="cat-label text-[10px] sm:text-xs font-bold text-white tracking-tight text-center drop-shadow-md leading-tight">GIRASOLES</span>
+        </button>
+
+        <button onclick="filterCategory('regalos', this)" class="story-btn flex flex-col items-center gap-2 cursor-pointer group focus:outline-none">
+          <div class="story-ring">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] bg-white/95 rounded-full flex items-center justify-center border-2 border-white shadow-xl">
+              <i class="fas fa-wand-magic-sparkles cat-icon text-lg md:text-xl"></i>
+            </div>
+          </div>
+          <span class="cat-label text-[10px] sm:text-xs font-bold text-white tracking-tight text-center drop-shadow-md leading-tight">REGALOS</span>
+        </button>
+
+        <button onclick="filterCategory('relicarios', this)" class="story-btn flex flex-col items-center gap-2 cursor-pointer group focus:outline-none">
+          <div class="story-ring">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] bg-white/95 rounded-full flex items-center justify-center border-2 border-white shadow-xl">
+              <i class="fas fa-heart cat-icon text-lg md:text-xl"></i>
+            </div>
+          </div>
+          <span class="cat-label text-[10px] sm:text-xs font-bold text-white tracking-tight text-center drop-shadow-md leading-tight">RELICARIOS</span>
+        </button>
+
+        <button onclick="filterCategory('rosas', this)" class="story-btn flex flex-col items-center gap-2 cursor-pointer group focus:outline-none">
+          <div class="story-ring">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] bg-white/95 rounded-full flex items-center justify-center border-2 border-white shadow-xl">
+              <i class="fas fa-spa cat-icon text-lg md:text-xl"></i>
+            </div>
+          </div>
+          <span class="cat-label text-[10px] sm:text-xs font-bold text-white tracking-tight text-center drop-shadow-md leading-tight">ROSAS</span>
+        </button>
+
+        <button onclick="filterCategory('sublimacion', this)" class="story-btn flex flex-col items-center gap-2 cursor-pointer group focus:outline-none">
+          <div class="story-ring">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] bg-white/95 rounded-full flex items-center justify-center border-2 border-white shadow-xl">
+              <i class="fas fa-mug-hot cat-icon text-lg md:text-xl"></i>
+            </div>
+          </div>
+          <span class="cat-label text-[10px] sm:text-xs font-bold text-white tracking-tight text-center drop-shadow-md leading-tight">SUBLIMACIÓN</span>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. CATÁLOGO DE PRODUCTOS Y BUSCADOR                                   -->
+  <!-- ===================================================================== -->
+  <section id="catalogo" class="py-10 md:py-16 px-4 max-w-6xl mx-auto scroll-mt-20">
+    
+    <!-- BARRA DE BÚSQUEDA -->
+    <div class="bg-white p-4 sm:p-5 rounded-3xl border border-brand-200/80 shadow-lg shadow-brand-500/10 mb-8">
+      <div class="relative flex items-center">
+        <i class="fas fa-search text-brand-500 text-lg absolute left-4 pointer-events-none"></i>
+        <input 
+          type="text" 
+          id="searchInput" 
+          oninput="buscarProductos(this.value)" 
+          placeholder="Buscar productos (ej: fotos, desayuno, álbum, rosas...)" 
+          autocomplete="off"
+          class="w-full pl-11 pr-11 py-3.5 bg-brand-50/60 hover:bg-brand-50 focus:bg-white text-gray-800 placeholder-gray-400 text-base rounded-2xl border border-brand-200 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 focus:outline-none transition-all"
+        >
+        <button 
+          id="clearSearchBtn" 
+          onclick="limpiarBuscador()" 
+          aria-label="Limpiar búsqueda"
+          class="hidden absolute right-3 w-8 h-8 rounded-full bg-brand-100 hover:bg-brand-200 text-brand-700 items-center justify-center transition-colors cursor-pointer"
+        >
+          <i class="fas fa-times text-sm"></i>
+        </button>
+      </div>
+
+      <!-- ETIQUETAS DE BÚSQUEDA RÁPIDA -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-3 pb-0.5">
+        <span class="text-[11px] font-bold text-gray-400 uppercase tracking-wider flex-shrink-0">Sugerencias:</span>
+        <button onclick="busquedaRapida('Fotos')" class="flex-shrink-0 px-3 py-1 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold border border-brand-200/70 transition-colors cursor-pointer">Fotos</button>
+        <button onclick="busquedaRapida('Álbum')" class="flex-shrink-0 px-3 py-1 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold border border-brand-200/70 transition-colors cursor-pointer">Álbumes</button>
+        <button onclick="busquedaRapida('Desayuno')" class="flex-shrink-0 px-3 py-1 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold border border-brand-200/70 transition-colors cursor-pointer">Desayunos</button>
+        <button onclick="busquedaRapida('Rosas')" class="flex-shrink-0 px-3 py-1 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold border border-brand-200/70 transition-colors cursor-pointer">Rosas</button>
+        <button onclick="busquedaRapida('Girasoles')" class="flex-shrink-0 px-3 py-1 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold border border-brand-200/70 transition-colors cursor-pointer">Girasoles</button>
+        <button onclick="busquedaRapida('Cajita')" class="flex-shrink-0 px-3 py-1 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold border border-brand-200/70 transition-colors cursor-pointer">Cajitas</button>
+        <button onclick="busquedaRapida('Mug')" class="flex-shrink-0 px-3 py-1 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold border border-brand-200/70 transition-colors cursor-pointer">Sublimación</button>
+      </div>
+    </div>
+
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-gray-900">Nuestra Colección</h2>
+        <p class="text-xs sm:text-sm text-gray-500" id="categorySubtitle">Mostrando todos nuestros diseños exclusivos</p>
+      </div>
+    </div>
+
+    <!-- CONTENEDOR DINÁMICO DE PRODUCTOS -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6" id="productGrid">
+      <!-- Se llena dinámicamente con JavaScript -->
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. MODAL DE DETALLE DEL PRODUCTO                                      -->
+  <!-- ===================================================================== -->
+  <div id="descModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-sm transition-opacity">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-brand-200 animate-[fadeInCard_0.25s_ease-out]">
+      
+      <!-- IMAGEN EN MODAL -->
+      <div class="relative w-full h-72 sm:h-80 bg-gradient-to-b from-brand-50 via-white to-brand-50/40 flex items-center justify-center p-3 flex-shrink-0 border-b border-brand-100 cursor-zoom-in" onclick="abrirZoomImagen()">
+        <img id="modalImg" src="" alt="Detalle Producto" class="product-photo-crisp max-w-full max-h-full w-auto h-auto object-contain rounded-xl shadow-sm">
+        
+        <button onclick="event.stopPropagation(); cerrarModal();" aria-label="Cerrar detalle" class="absolute top-3 right-3 w-10 h-10 rounded-full bg-white/95 hover:bg-white text-gray-800 flex items-center justify-center shadow-md border border-brand-100 transition-transform hover:scale-105 cursor-pointer">
+          <i class="fas fa-times text-lg"></i>
+        </button>
+
+        <span id="modalBadge" class="absolute top-3 left-3 bg-brand-500 text-white text-xs font-bold px-3.5 py-1 rounded-full shadow-md"></span>
+
+        <span class="absolute bottom-2.5 right-3 bg-white/95 text-gray-700 text-[11px] font-semibold px-3 py-1 rounded-full shadow border border-brand-200 flex items-center gap-1.5">
+          <i class="fas fa-expand-alt text-brand-500"></i> Ver foto completa
+        </span>
+      </div>
+
+      <!-- DESCRIPCIÓN COMPLETA -->
+      <div class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-3">
+        <div class="flex flex-wrap items-start justify-between gap-2 border-b border-brand-100 pb-3">
+          <h3 id="modalTitle" class="text-lg sm:text-xl font-extrabold text-gray-900 leading-tight"></h3>
+          <span id="modalPrice" class="inline-block bg-brand-50 text-brand-600 font-extrabold text-sm px-3.5 py-1 rounded-full border border-brand-200"></span>
+        </div>
+        <div id="modalBody" class="text-sm text-gray-700 leading-relaxed whitespace-pre-line font-normal"></div>
+      </div>
+
+      <!-- BOTONES DEL MODAL -->
+      <div class="p-3.5 sm:p-4 bg-brand-50/80 border-t border-brand-100 flex items-center gap-2.5 flex-shrink-0">
+        <button onclick="cerrarModal()" class="px-4 sm:px-5 py-3 rounded-xl border border-gray-300 bg-white text-gray-700 font-semibold text-sm hover:bg-gray-50 transition-colors cursor-pointer">
+          Cerrar
+        </button>
+        <a id="modalWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 btn-brand-pink text-white text-center font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 text-sm">
+          <i class="fab fa-whatsapp text-lg"></i> Pedir por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 6. VISOR DE FOTO EN PANTALLA COMPLETA (LIGHTBOX)                      -->
+  <!-- ===================================================================== -->
+  <div id="photoLightbox" class="fixed inset-0 z-[120] hidden items-center justify-center p-3 sm:p-6 bg-black/95 backdrop-blur-md" onclick="cerrarZoomImagen()">
+    <button onclick="cerrarZoomImagen()" aria-label="Cerrar vista completa" class="absolute top-4 right-4 z-10 px-4 py-2.5 rounded-full bg-white/95 hover:bg-white text-gray-900 font-bold text-xs sm:text-sm flex items-center gap-2 shadow-xl cursor-pointer">
+      <i class="fas fa-times text-base text-brand-600"></i> Cerrar foto
+    </button>
+    <div class="w-full h-full flex flex-col items-center justify-center gap-3" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="Foto en pantalla completa" class="product-photo-crisp max-w-[96vw] max-h-[82vh] w-auto h-auto object-contain rounded-2xl shadow-2xl">
+      <p id="lightboxCaption" class="text-white/90 text-xs sm:text-sm font-semibold text-center px-4"></p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 7. PIE DE PÁGINA ROSADO SUAVE                                         -->
+  <!-- ===================================================================== -->
+  <footer id="contacto" class="relative overflow-hidden bg-gradient-to-br from-[#ffe4ed] via-[#ffd6e4] to-[#ffeaf1] border-t-2 border-brand-200/80">
+    <!-- Destellos suaves -->
+    <div class="absolute -top-16 -left-16 w-56 h-56 bg-brand-500/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-16 -right-16 w-64 h-64 bg-pink-400/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 pt-9 pb-16 md:pb-9 relative z-10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+        
+        <!-- Logo y eslogan -->
+        <div class="flex flex-col sm:flex-row items-center gap-3">
+          <div class="w-14 h-14 bg-gradient-to-br from-white via-brand-50 to-brand-100/70 rounded-2xl p-1.5 border-2 border-brand-200 shadow-md shadow-brand-500/15 flex items-center justify-center overflow-hidden">
+            <img src="logos/logo.PNG" alt="ValuArt Logo" class="w-full h-full object-contain mix-blend-multiply">
+          </div>
+          <div>
+            <span class="font-extrabold text-xl text-gray-800 tracking-tight block">Valu<span class="text-brand-600">Art</span></span>
+            <span class="text-xs font-medium text-brand-700/80">Inspiración & Arte Hecho a Mano</span>
+          </div>
+        </div>
+
+        <!-- Botones de contacto -->
+        <div class="flex flex-wrap items-center justify-center gap-3 text-sm font-semibold">
+          <a href="https://api.whatsapp.com/send?phone=573332564955&text=Hola%20ValuArt,%20me%20gustar%C3%ADa%20hacer%20una%20consulta" target="_blank" rel="noopener noreferrer" class="bg-white/85 hover:bg-white text-gray-800 hover:text-brand-600 px-4 py-2 rounded-full border border-brand-200/80 shadow-sm transition-all flex items-center gap-2">
+            <i class="fab fa-whatsapp text-base text-brand-500"></i> +57 333 256 4955
+          </a>
+          <a href="https://www.instagram.com/valuart_04?cnvx=MXh4cGp4ZnpwYXBreg==" target="_blank" rel="noopener noreferrer" class="bg-white/85 hover:bg-white text-gray-800 hover:text-brand-600 px-4 py-2 rounded-full border border-brand-200/80 shadow-sm transition-all flex items-center gap-2">
+            <i class="fab fa-instagram text-base text-brand-500"></i> @valuart_04
+          </a>
+        </div>
+
+        <!-- Derechos reservados -->
+        <div class="text-center md:text-right">
+          <p class="text-xs font-semibold text-brand-700/85">© ValuArt. Todos los derechos reservados.</p>
+          <p class="text-[11px] text-brand-700/65 mt-0.5">Detalles personalizados con amor ✨</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <a href="https://api.whatsapp.com/send?phone=573332564955&text=Hola%20ValuArt,%20quisiera%20hacer%20una%20consulta" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp" class="fixed bottom-5 right-5 z-30 w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-transform">
+    <i class="fab fa-whatsapp text-3xl"></i>
+  </a>
+
+  <!-- ===================================================================== -->
+  <!-- 8. LÓGICA JAVASCRIPT Y BASE DE DATOS DE PRODUCTOS                     -->
+  <!-- ===================================================================== -->
+  <script>
+    // -------------------------------------------------------------------------
+    // CONTROL DEL MENÚ MÓVIL
+    // -------------------------------------------------------------------------
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuBackdrop = document.getElementById('menuBackdrop');
+    const navbar = document.getElementById('navbar');
+
+    function toggleMenu() {
+      const isOpening = !mobileMenu.classList.contains('active');
+      menuBtn.classList.toggle('menu-open', isOpening);
+      mobileMenu.classList.toggle('active', isOpening);
+
+      if (isOpening) {
+        menuBackdrop.classList.remove('opacity-0', 'pointer-events-none');
+        menuBackdrop.classList.add('opacity-100', 'pointer-events-auto');
+        navbar.classList.add('bg-white', 'shadow-lg');
+        navbar.classList.remove('bg-white/85');
+        document.body.style.overflow = 'hidden';
+      } else {
+        menuBackdrop.classList.add('opacity-0', 'pointer-events-none');
+        menuBackdrop.classList.remove('opacity-100', 'pointer-events-auto');
+        navbar.classList.remove('bg-white', 'shadow-lg');
+        navbar.classList.add('bg-white/85');
+        document.body.style.overflow = '';
+      }
+    }
+
+    menuBtn.addEventListener('click', toggleMenu);
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 768 && mobileMenu.classList.contains('active')) {
+        toggleMenu();
+      }
+    });
+
+    // -------------------------------------------------------------------------
+    // CATÁLOGO COMPLETO DE PRODUCTOS (11 CATEGORÍAS)
+    // -------------------------------------------------------------------------
+    const productos = [
+
+      // 1. ÁLBUMES
+      {
+        categoria: 'albumes',
+        etiqueta: 'Álbumes',
+        titulo: 'LIBRO DE AVENTURAS – MINI',
+        precio: '40.000 COP',
+        resumen: 'Álbum tamaño 10 × 10 cm, 40 hojas negras, caja, adhesivos y paquete de fotos incluido.',
+        imagen: 'FOTOS/ALBUNES/ALBUM 1.jpg',
+        descripcionCompleta: `▪️ Álbum tamaño 10 × 10 cm, con argolla negra  
+▪️ Consta de 40 hojas de cartulina plana negra y portada para escribir una dedicatoria  
+▪️ Pasta dura en cartón con diseño en español e inglés (no personalizable)  
+▪️ Incluye caja y adhesivos para recortar y decorar  
+
+🌟 Incluye 1 paquete de fotos, tú eliges:
+- 32 fotos tamaño 5 × 7 cm
+- 24 fotos tamaño 7 × 7 cm
+
+✅ La cantidad de fotos que caben dentro del álbum depende del tamaño que elijas y de la distribución. Mínimo caben 75 fotos de cualquiera de los 2 tamaños.  
+✅ Las fotos se envían sueltas. Puedes usar cinta, colbón o pegastic en muy poca cantidad para pegarlas en el álbum.  
+✅ Puedes comprar fotos por unidad o en paquetes adicionales.
+
+📍 Tiempo de producción: 3 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'albumes',
+        etiqueta: 'Álbumes',
+        titulo: 'LIBRO DE AVENTURAS – MEDIANO',
+        precio: '70.000 COP',
+        resumen: 'Álbum 20 × 20 cm con 9 hojas impresas alusivas a Up, 30 hojas negras y paquete de fotos.',
+        imagen: 'FOTOS/ALBUNES/ALBUM 2.jpg',
+        descripcionCompleta: `▪️ Álbum tamaño 20 × 20 cm, con argolla negra  
+▪️ Consta de 9 hojas impresas con diseños y frases alusivas a la película Up, más 30 hojas de cartulina plana negra y portada para escribir una dedicatoria  
+▪️ Pasta dura en cartón con diseño en español e inglés (no personalizable)  
+▪️ Incluye caja y adhesivos para recortar y decorar  
+
+🌟 Incluye 1 paquete de fotos, tú eliges:
+- 64 fotos tamaño 5 × 7 cm
+- 48 fotos tamaño 7 × 7 cm
+- 40 fotos tamaño 6 × 8 cm
+- 32 fotos tamaño 7 × 10 cm
+
+✅ La cantidad de fotos que caben dentro del álbum depende del tamaño que elijas y de la distribución. Mínimo caben 110 fotos.  
+✅ Las fotos se envían sueltas. Puedes usar cinta, colbón o pegastic en muy poca cantidad para pegarlas en el álbum.  
+✅ Puedes comprar fotos por unidad o en paquetes adicionales.
+
+📍 Tiempo de producción: 3 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'albumes',
+        etiqueta: 'Álbumes',
+        titulo: 'LIBRO DE AVENTURAS – GRANDE',
+        precio: '90.000 COP',
+        resumen: 'Álbum 30 × 20 cm con 19 hojas impresas de Up, 30 hojas negras, caja y paquete de fotos.',
+        imagen: 'FOTOS/ALBUNES/ALBUM 3.jpg',
+        descripcionCompleta: `▪️ Álbum tamaño 30 × 20 cm, con argolla negra  
+▪️ Consta de 19 hojas impresas con diseños y frases alusivas a la película Up, más 30 hojas de cartulina plana negra y portada para escribir una dedicatoria  
+▪️ Pasta dura en cartón con diseño en español e inglés (no personalizable)  
+▪️ Incluye caja y adhesivos para recortar y decorar  
+
+🌟 Incluye 1 paquete de fotos, tú eliges:
+- 96 fotos tamaño 5 × 7 cm
+- 72 fotos tamaño 7 × 7 cm
+- 60 fotos tamaño 6 × 8 cm
+- 48 fotos tamaño 7 × 10 cm
+
+✅ La cantidad de fotos que caben dentro del álbum depende del tamaño que elijas y de la distribución. Mínimo caben 150 fotos de cualquiera de los 3 tamaños.
+✅ Las fotos se envían sueltas. Puedes usar cinta, colbón o pegastic en muy poca cantidad para pegarlas en el álbum.
+✅ Puedes comprar fotos por unidad o en paquetes adicionales.
+
+📍 Tiempo de producción: 3 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'albumes',
+        etiqueta: 'Álbumes',
+        titulo: 'ÁLBUM LAMINITAS',
+        precio: '65.000 COP',
+        resumen: 'Álbum tipo revista para parejas con 14 páginas, 42 fotos y código QR de Spotify.',
+        imagen: 'FOTOS/ALBUNES/ALBUM 4.jpg',
+        descripcionCompleta: `▪️ Diseño especial para parejas  
+▪️ Álbum tipo revista con 14 páginas  
+▪️ Cuenta con espacios para pegar 40 fotos tamaño 7 × 7 cm y 2 fotos tamaño 9 × 12 cm  
+▪️ Personalizable con mensajitos escritos a mano en la mayoría de las páginas (se recomienda usar Sharpie)  
+🌟 Incluye un código QR de Spotify con la canción o playlist que desees (en vinilo adhesivo negro)  
+🌟 Incluye 40 fotos de 7 × 7 cm y 2 fotos verticales autoadhesivas de 9 × 12 cm  
+
+📍 Tiempo de producción: 3 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'albumes',
+        etiqueta: 'Álbumes',
+        titulo: 'ÁLBUM LLAVERO TRANSPARENTE',
+        precio: '30.000 COP',
+        resumen: 'Álbum mini llavero 3,5 × 4 cm con 14 fotos reveladas, cajita y dulce.',
+        imagen: 'FOTOS/ALBUNES/ALBUM 5.jpg',
+        descripcionCompleta: `▪️ Álbum tamaño 3,5 × 4 cm (aprox.)  
+▪️ Con espacio para 14 fotos mini  
+🌟 Incluye 14 fotos, cajita y dulce (según disponibilidad)  
+🌟 Fotos reveladas en papel fotográfico profesional  
+
+📍 Tiempo de producción: 3 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'albumes',
+        etiqueta: 'Álbumes',
+        titulo: 'ÁLBUM LLAVERO COLOR',
+        precio: '40.000 COP',
+        resumen: 'Álbum llavero en material sintético negro o café con 19 fotos y cajita.',
+        imagen: 'FOTOS/ALBUNES/ALBUM 6.jpg',
+        descripcionCompleta: `▪️ Álbum en material sintético color negro o café, tamaño 5,5 × 6 cm 
+▪️ Con bolsillos transparentes para 19 fotos de tamaño 3,5 × 5 cm  
+▪️ Incluye cajita y dulce (según disponibilidad)  
+
+📍 Fotos reveladas en papel fotográfico profesional  
+📍 Tiempo de producción: 3 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'albumes',
+        etiqueta: 'Álbumes',
+        titulo: 'ÁLBUM CUMPLEAÑOS',
+        precio: '80.000 COP',
+        resumen: 'Álbum 30 × 20 cm de 40 hojas negras, diseño rosado, azul o vintage + paquete de fotos.',
+        imagen: 'FOTOS/ALBUNES/ALBUM 7.jpg',
+        descripcionCompleta: `▪️ Álbum tamaño 30 × 20 cm, con argolla negra. Consta de 40 hojas de cartulina plana negra y portada para escribir nombres.
+▪️ Pasta dura en cartón con diseño rosado, azul o vintage. (El diseño de la pasta no es personalizable).
+▪️ Incluye caja y adhesivos alusivos al diseño para recortar y decorar.
+
+🌟 Incluye 1 paquete de fotos, tú eliges:
+- 96 fotos tamaño 5 × 7 cm
+- 72 fotos tamaño 7 × 7 cm
+- 60 fotos tamaño 6 × 8 cm
+- 48 fotos tamaño 7 × 10 cm
+
+✅ La cantidad de fotos que caben dentro del álbum depende del tamaño que elijas y de la distribución. Mínimo caben 150 fotos de cualquiera de los 3 tamaños.
+✅ Las fotos se envían sueltas. Puedes usar cinta, colbón o pegastic en muy poca cantidad para pegarlas en el álbum.
+✅ Puedes comprar fotos por unidad o en paquetes adicionales.
+
+📍 Tiempo de producción: 3 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'albumes',
+        etiqueta: 'Álbumes',
+        titulo: 'CUADERNO PLANEADOR',
+        precio: '45.000 COP',
+        resumen: 'Cuaderno 15 × 20 cm con pastas personalizadas, calendario 2025/2026 y lapicero.',
+        imagen: 'FOTOS/ALBUNES/ALBUM 8.jpg',
+        descripcionCompleta: `▪️ Cuaderno tamaño 15 × 20 cm  
+▪️ Pastas personalizadas a gusto del cliente  
+▪️ Interior con calendario 2025 y 2026, fechas especiales y hojas blancas con espacio para fechas, recordatorios, notas y apuntes (Interior no personalizable)  
+▪️ Incluye lapicero personalizado con el mismo diseño de la pasta  
+
+📍 Tiempo de producción: 5 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'albumes',
+        etiqueta: 'Álbumes',
+        titulo: 'ÁLBUM MEDIANO',
+        precio: '50.000 COP',
+        resumen: 'Álbum 20 × 20 cm de 35 hojas negras, texto en vinilo dorado y paquete de fotos.',
+        imagen: 'FOTOS/ALBUNES/ALBUM 9.jpg',
+        descripcionCompleta: `▪️ Álbum tamaño 20 × 20 cm, con argolla negra. Consta de 35 hojas de cartulina plana negra y portada para escribir nombres.
+▪️ Pasta dura en cartón con texturas de madera o tela impresas en papel laminado mate. (No es tela ni madera real).
+📍 La pasta se personaliza con texto en vinilo adhesivo dorado.
+▪️ Incluye caja y adhesivos para recortar y decorar.
+
+🌟 Incluye 1 paquete de fotos, tú eliges:
+- 32 fotos tamaño 5 × 7 cm
+- 24 fotos tamaño 7 × 7 cm
+- 20 fotos tamaño 6 × 8 cm
+- 16 fotos tamaño 7 × 10 cm
+
+✅ La cantidad de fotos que caben dentro del álbum depende del tamaño que elijas y de la distribución. Mínimo caben 110 fotos de cualquiera de los 3 tamaños.
+✅ Las fotos se envían sueltas. Puedes usar cinta, colbón o pegastic en muy poca cantidad para pegarlas en el álbum.
+✅ Puedes comprar fotos por unidad o en paquetes adicionales.
+
+📍 Tiempo de producción: 3 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'albumes',
+        etiqueta: 'Álbumes',
+        titulo: 'ÁLBUM PERSONALIZABLE – GRANDE',
+        precio: '80.000 COP',
+        resumen: 'Álbum 30 × 20 cm de 40 hojas negras, pasta personalizada en vinilo dorado + fotos.',
+        imagen: 'FOTOS/ALBUNES/ALBUM 10.jpg',
+        descripcionCompleta: `▪️ Álbum tamaño 30 × 20 cm, con argolla negra. Consta de 40 hojas de cartulina plana negra y portada para escribir nombres.
+▪️ Pasta dura en cartón con texturas de cuerina, madera o tela impresas en papel laminado mate. (No es cuerina, tela o madera real).
+📍 La pasta se personaliza con texto en vinilo adhesivo dorado.
+▪️ Incluye caja y adhesivos para recortar y decorar.
+
+🌟 Incluye 1 paquete de fotos, tú eliges:
+- 96 fotos tamaño 5 × 7 cm
+- 72 fotos tamaño 7 × 7 cm
+- 60 fotos tamaño 6 × 8 cm
+- 48 fotos tamaño 7 × 10 cm
+
+✅ La cantidad de fotos que caben dentro del álbum depende del tamaño que elijas y de la distribución. Mínimo caben 150 fotos de cualquiera de los tamaños.
+✅ Las fotos se envían sueltas. Puedes usar cinta, colbón o pegastic en muy poca cantidad para pegarlas en el álbum.
+✅ Puedes comprar fotos por unidad o en paquetes adicionales.
+
+📍 Tiempo de producción: 3 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'albumes',
+        etiqueta: 'Álbumes',
+        titulo: 'ÁLBUM BEBÉ',
+        precio: 'Desde 90.000 COP',
+        resumen: 'Historia ilustrada del primer año del bebé (azul o rosado) con nombre en vinilo dorado.',
+        imagen: 'FOTOS/ALBUNES/ALBUM 11.jpg',
+        descripcionCompleta: `▪️ Álbum para escribir la historia de tu bebé. Para niño, en color azul; para niña, en color rosado.
+▪️ Pasta personalizada únicamente con el nombre del bebé en vinilo adhesivo color dorado. El interior y el diseño de la pasta no son modificables.
+▪️ Consta de 45 hojas de opalina blanca de alto gramaje, con impresión por ambas caras.
+💙💗 Los textos narran desde la espera del bebé hasta su primer año, pasando por algunos acontecimientos, presentando a su familia y su crecimiento hasta el mes 12.
+▪️ Los espacios para las fotos son de 9 × 9 cm. En el respaldo de cada página queda espacio para agregar fotos de otros tamaños.
+
+🌟 Álbum con 50 fotos: $140.000  
+🌟 Álbum sin fotos: $90.000
+
+📍 Tiempo de producción: 3 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'albumes',
+        etiqueta: 'Álbumes',
+        titulo: 'ÁLBUM TEMÁTICO',
+        precio: '70.000 COP',
+        resumen: 'Álbum con diseño personalizado y 10 hojas plásticas tipo bolsillo para guardar fotos.',
+        imagen: 'FOTOS/ALBUNES/ALBUM 12.jpg',
+        descripcionCompleta: `▪️ Álbum para tus fotos con diseño personalizado  
+▪️ Incluye 10 hojas plásticas tipo bolsillo para guardar las fotos  
+
+⚠️ Este álbum no incluye fotos.
+
+Puedes elegir y mezclar hojas, según el tamaño de fotos que tengas:
+▪️ Tamaño 10 × 15 cm: 8 fotos por hoja  
+▪️ Tamaño 15 × 20 cm: 4 fotos por hoja  
+▪️ Tamaño 20 × 30 cm: 2 fotos por hoja  
+
+Hojas adicionales: $2.500 cada una
+
+🌟 Pastas personalizadas con diseños para bebé, matrimonio, cumpleaños, aniversario o boda, entre otros. Completamente personalizadas a gusto del cliente.
+
+📍 Tiempo de producción: 10 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'albumes',
+        etiqueta: 'Álbumes',
+        titulo: 'ÁLBUM BOLSILLOS',
+        precio: '60.000 COP',
+        resumen: 'Álbum en material sintético negro o lila (10 × 10 cm) con 31 fotos incluidas y cajita.',
+        imagen: 'FOTOS/ALBUNES/ALBUM 13.jpg',
+        descripcionCompleta: `▪️ Álbum en material sintético color negro o lila, tamaño aproximado de 10 × 10 cm  
+▪️ Con bolsillos plásticos transparentes para guardar 31 fotos tamaño 9,5 × 6,5 cm
+▪️ El primer bolsillo puede llevar un mensaje personalizado o una foto  
+▪️ Incluye cajita  
+
+🌟 Fotos reveladas en papel fotográfico profesional  
+
+📍 Tiempo de producción: 3 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+
+      // 2. ANCHETAS PERSONALIZADAS
+      ...[1, 2, 3, 4, 5, 6, 7, 9].map(num => ({
+        categoria: 'anchetas',
+        etiqueta: 'Anchetas',
+        titulo: `ANCHETA PERSONALIZADA – DISEÑO ${num}`,
+        precio: 'Cotizar diseño',
+        resumen: 'Detalle especial armado a mano con dulces, decoración temática y dedicatoria.',
+        imagen: `FOTOS/ANCHETAS_PERSONALIZADAS/ANCHETA ${num}.jpeg`,
+        descripcionCompleta: `🎁 Ancheta Personalizada armada a mano con todo el amor y dedicación de ValuArt.
+
+✨ Incluye selección de dulces, decoración temática según la ocasión (cumpleaños, aniversario, grado, amor y amistad), globo personalizado y tarjeta dedicatoria.
+
+💡 Podemos adaptar el presupuesto, los colores y el contenido completamente a tu gusto.
+
+📍 Tiempo de producción: 3 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      })),
+
+      // 3. BANDEJAS DESAYUNOS
+      {
+        categoria: 'desayunos',
+        etiqueta: 'Desayunos',
+        titulo: 'BANDEJA DESAYUNO SORPRESA – DISEÑO 1',
+        precio: '70.000 COP',
+        resumen: 'Desayuno sorpresa con fruta, tostaditas, sándwich, huevos con salchicha, gomitas y jugo.',
+        imagen: 'FOTOS/BANDEJAS_DESAYUNOS/BANDEJA (1).jpeg',
+        descripcionCompleta: `🌸 Desayuno Sorpresa Personalizado 💕
+
+¡Sorprende a esa persona especial con un detalle lleno de amor! 🎈
+
+Incluye:
+- Fruta (3) 🎁💖
+- Tostaditas
+- Sándwich jamón y queso 
+- Huevos con salchicha
+- Gomitas
+- Jugo de naranja 
+
+✨ Ideal para cumpleaños, aniversarios, Día de la Madre y cualquier ocasión especial.
+💕 ¡Creamos detalles únicos para momentos inolvidables!
+
+📍 Agendar con 3 días hábiles
+🚚 No ❌ incluye valor de entrega`
+      },
+      {
+        categoria: 'desayunos',
+        etiqueta: 'Desayunos',
+        titulo: 'BANDEJA DESAYUNO SORPRESA – DISEÑO 2',
+        precio: '70.000 COP',
+        resumen: 'Desayuno sorpresa con fruta, tostaditas, sándwich, huevos con salchicha, gomitas y jugo.',
+        imagen: 'FOTOS/BANDEJAS_DESAYUNOS/BANDEJA (1)(1).jpeg',
+        descripcionCompleta: `🌸 Desayuno Sorpresa Personalizado 💕
+
+¡Sorprende a esa persona especial con un detalle lleno de amor! 🎈
+
+Incluye:
+- Fruta (3) 🎁💖
+- Tostaditas
+- Sándwich jamón y queso 
+- Huevos con salchicha
+- Gomitas
+- Jugo de naranja 
+
+✨ Ideal para cumpleaños, aniversarios, Día de la Madre y cualquier ocasión especial.
+💕 ¡Creamos detalles únicos para momentos inolvidables!
+
+📍 Agendar con 3 días hábiles
+🚚 No ❌ incluye valor de entrega`
+      },
+
+      // 4. CAJITAS PERSONALIZABLES
+      {
+        categoria: 'cajitas',
+        etiqueta: 'Cajitas',
+        titulo: 'CAJITA TIPO BOLSITA CON ROSAS',
+        precio: '30.000 COP',
+        resumen: 'Hermoso arreglo tipo bolsita con rosas eternas, chocolates y mensaje personalizado.',
+        imagen: 'FOTOS/CAJITAS_PERSONALIZABLES/CAJA(1).jpg',
+        descripcionCompleta: `🌹 Detalles especiales 💖
+
+Sorprende a esa persona especial con nuestros hermosos arreglos de rosas y chocolates, elaborados con amor y creatividad. 🎁✨
+
+🌸 Diseños en diferentes colores.
+🍫 Incluyen delicioso chocolate.
+💕 Mensajes personalizados.
+🎀 Presentación elegante y delicada.
+
+¡Un detalle perfecto para expresar cuánto la quieres!
+
+📍 Tiempo de producción: 3 a 5 días hábiles, según la cantidad de rosas solicitadas.
+🎁 Empaque listo para regalar.
+🚚 El cliente asume el costo de envío.`
+      },
+      {
+        categoria: 'cajitas',
+        etiqueta: 'Cajitas',
+        titulo: 'CAJITA MEMORIAS',
+        precio: '40.000 COP',
+        resumen: 'Cajita Kraft (11 × 15 cm) con 15 fotos Polaroid, 1 llavero acrílico y 1 foto magnética.',
+        imagen: 'FOTOS/CAJITAS_PERSONALIZABLES/CAJA(2).png',
+        descripcionCompleta: `▪️ 15 fotos tamaño 7 × 10 cm, estilo Polaroid, en papel fotográfico profesional  
+▪️ 1 llavero en acrílico transparente con 2 fotos (una en cada lado)  
+▪️ 1 foto magnética tamaño 6 × 8 cm, con o sin mensaje en el borde blanco  
+🌟 Cajita elaborada en cartón Kraft, tamaño 11 × 15 cm  
+
+📍 Tiempo de producción: 3 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'cajitas',
+        etiqueta: 'Cajitas',
+        titulo: 'CAJITA DE RECUERDOS',
+        precio: '33.000 COP',
+        resumen: 'Cajita blanca 8 × 8 cm con 20 fotos (7 × 7 cm), tarjeta y foto magnética o llavero.',
+        imagen: 'FOTOS/CAJITAS_PERSONALIZABLES/CAJA(3).jpg',
+        descripcionCompleta: `▪️ Cajita blanca tamaño 8 × 8 cm decorada con cinta de color  
+▪️ Incluye 20 fotos tamaño 7 × 7 cm  
+▪️ Puedes elegir: 1 foto magnética de 6 × 8 cm o 1 llavero en acrílico con 2 fotos  
+🌟 Incluye tarjeta para escribir un mensaje a mano  
+
+📍 Tiempo de producción: 3 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'cajitas',
+        etiqueta: 'Cajitas',
+        titulo: 'CAJITA POLAROID',
+        precio: 'Desde 29.000 COP',
+        resumen: 'Cajita blanca 8 × 8 cm estilo Polaroid con paquete de fotos a elegir + llavero o imán.',
+        imagen: 'FOTOS/CAJITAS_PERSONALIZABLES/CAJA(4).jpg',
+        descripcionCompleta: `🌟 Cajita blanca, tamaño 8x8 cm, diseño en la tapa estilo Polaroid.
+
+Elige el paquete de fotos que más te guste:
+▪️ Cajita + 24 fotos: $29.000
+▪️ Cajita + 48 fotos: $48.000
+▪️ Cajita + 70 fotos: $62.000
+▪️ Cajita + 100 fotos: $75.000
+
+🎁 Adicional, puedes elegir:
+- 1 llavero o 1 foto magnética.
+
+🌟 Fotos reveladas en papel fotográfico profesional en estilo Polaroid.
+✨ Fotos adicionales, unidad: $1.300.
+
+📍 Tiempo de producción: 3 días hábiles.
+🎁 Empaque listo para regalar.
+🚚 El cliente asume el costo de envío.`
+      },
+      {
+        categoria: 'cajitas',
+        etiqueta: 'Cajitas',
+        titulo: 'CAJITA ACORDEÓN',
+        precio: '36.000 COP',
+        resumen: 'Cajita blanca 8 × 8 cm con acordeón rojo, 9 fotos de 7 × 7 cm y mensaje interior.',
+        imagen: 'FOTOS/CAJITAS_PERSONALIZABLES/CAJA(5).jpg',
+        descripcionCompleta: `▪️ Cajita blanca tamaño 8 × 8 cm decorada con cinta roja  
+▪️ Acordeón en cartulina plana roja  
+▪️ Incluye 9 fotos tamaño 7 × 7 cm  
+▪️ Mensaje personalizado en el interior  
+
+📍 Tiempo de producción: 3 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'cajitas',
+        etiqueta: 'Cajitas',
+        titulo: 'CAJA LUZ DE AMOR',
+        precio: '60.000 COP',
+        resumen: 'Arreglo floral de girasol, rosas eternas y taza personalizada en caja con luces LED.',
+        imagen: 'FOTOS/CAJITAS_PERSONALIZABLES/CAJA(6).jpg',
+        descripcionCompleta: `🌻 Arreglo floral con taza personalizada 🌹💛
+
+Sorprende con un detalle único y lleno de amor. Una hermosa combinación de girasol, rosas eternas y una taza personalizada, presentada en una elegante caja iluminada con luces LED. ✨
+
+🎁 Ideal para cumpleaños y ocasiones especiales. 
+🌸 Flores elaboradas con delicadeza. 
+☕ Taza personalizada. 
+💖 Empaque elegante y decorativo.
+¡Regala detalles que iluminan momentos!
+
+📍 Tiempo de producción: 3 días hábiles
+🎁 Empaque listo para regalar.
+🚚 El cliente asume el costo de envío.`
+      },
+      {
+        categoria: 'cajitas',
+        etiqueta: 'Cajitas',
+        titulo: 'FOTOS + LUCES + GANCHOS',
+        precio: '40.000 COP',
+        resumen: '20 fotos reveladas (6 × 8 cm), 22 ganchitos de madera y luz LED de 2,55 metros.',
+        imagen: 'FOTOS/CAJITAS_PERSONALIZABLES/CAJA(7).png',
+        descripcionCompleta: `Incluye:
+▪️ 20 fotos de 6x8 cm reveladas en papel fotográfico profesional.
+▪️ 22 ganchitos de madera.
+▪️ 1 luz LED de 2,55 metros (incluye batería).
+
+🌟 Puedes llevar adicionales:
+- Fotos: $1.300 cada una.
+- Ganchitos: docena $7.000.
+- Instalación LED 2,55 m: $12.000 (incluye batería).
+
+📍 Tiempo de producción: 3 días hábiles.
+🎁 Empaque listo para regalar.
+🚚 El cliente asume el costo de envío.`
+      },
+
+      // 5. ETIQUETAS Y STICKERS
+      {
+        categoria: 'etiquetas',
+        etiqueta: 'Etiquetas',
+        titulo: 'STICKERS PERSONALIZADOS CON TU LOGO',
+        precio: 'Desde 20.000 COP',
+        resumen: 'Stickers circulares de 5 cm en adhesivo laminado pre-troquelados para tu marca.',
+        imagen: 'FOTOS/ETIQUETAS_Y_STIKERS/ETIQUETA(1).jpg',
+        descripcionCompleta: `▪️ En forma circular
+▪️ Tamaño 5 cm
+▪️ Elaboradas en adhesivo laminado
+▪️ Pre troquelados
+
+⭐ Ideales para usar en prendas, paquetes y así generar recordación y mejor presentación de tu marca y productos.
+
+📍 35 unidades: $20.000
+📍 70 unidades: $35.000
+📍 100 unidades: $45.000
+📍 200 unidades: $75.000
+📍 400 unidades: $115.000
+
+📝 Tiempo de producción: 5 días hábiles 
+🚚 Envíos a todo el país desde Medellín`
+      },
+      {
+        categoria: 'etiquetas',
+        etiqueta: 'Etiquetas',
+        titulo: 'TARJETAS “GRACIAS POR TU COMPRA”',
+        precio: 'Desde 18.000 COP',
+        resumen: 'Tarjetas rectangulares (6 × 10 cm) en propalcote laminado con tu logo y mensaje.',
+        imagen: 'FOTOS/ETIQUETAS_Y_STIKERS/ETIQUETA(2).jpg',
+        descripcionCompleta: `Tarjetas personalizadas con tu logo y un mensaje de gratitud.
+
+▪️ Forma rectangular  
+▪️ Tamaño: 6 × 10 cm  
+▪️ Elaboradas en propalcote laminado  
+
+⭐ Ideales para obsequiar a tus clientes. Generan recordación y mejoran la presentación de tu marca o productos.
+
+📍 Paquete de 20 unidades: $18.000  
+📍 Paquete de 60 unidades: $43.000
+
+📝 Tiempo de producción: 5 días hábiles  
+🚚 Envíos a todo el país desde Medellín`
+      },
+      {
+        categoria: 'etiquetas',
+        etiqueta: 'Etiquetas',
+        titulo: 'TARJETAS DE PRESENTACIÓN – DISEÑO 1',
+        precio: 'Desde 25.000 COP',
+        resumen: 'Tarjetas de presentación (9 × 5 cm) en propalcote laminado con tus datos de contacto.',
+        imagen: 'FOTOS/ETIQUETAS_Y_STIKERS/ETIQUETA(3).jpg',
+        descripcionCompleta: `Tarjetas para dar a conocer tu marca, personalizadas con tu información de contacto.
+
+▪️ Forma rectangular  
+▪️ Tamaño: 9 × 5 cm  
+▪️ Elaboradas en propalcote laminado  
+
+⭐ Ideales para dar a conocer tu marca.
+
+📍 Paquete de 30 unidades: $25.000  
+📍 Paquete de 60 unidades: $35.000  
+📍 Paquete de 120 unidades: $55.000
+
+📝 Tiempo de producción: 5 días hábiles  
+🚚 Envíos a todo el país desde Medellín`
+      },
+      {
+        categoria: 'etiquetas',
+        etiqueta: 'Etiquetas',
+        titulo: 'TARJETAS DE PRESENTACIÓN – DISEÑO 2',
+        precio: 'Desde 25.000 COP',
+        resumen: 'Tarjetas de presentación (9 × 5 cm) en propalcote laminado con acabado profesional.',
+        imagen: 'FOTOS/ETIQUETAS_Y_STIKERS/ETIQUETA(4).jpg',
+        descripcionCompleta: `Tarjetas para dar a conocer tu marca, personalizadas con tu información de contacto.
+
+▪️ Forma rectangular  
+▪️ Tamaño: 9 × 5 cm  
+▪️ Elaboradas en propalcote laminado  
+
+⭐ Ideales para dar a conocer tu marca.
+
+📍 Paquete de 30 unidades: $25.000  
+📍 Paquete de 60 unidades: $35.000  
+📍 Paquete de 120 unidades: $55.000
+
+📝 Tiempo de producción: 5 días hábiles  
+🚚 Envíos a todo el país desde Medellín`
+      },
+      {
+        categoria: 'etiquetas',
+        etiqueta: 'Etiquetas',
+        titulo: 'ETIQUETA ESTÁNDAR – DESPUNTE SUPERIOR 1',
+        precio: 'Desde 30.000 COP',
+        resumen: 'Etiquetas perforadas (5 × 7 cm) en propalcote laminado con despunte superior.',
+        imagen: 'FOTOS/ETIQUETAS_Y_STIKERS/ETIQUETA(5).jpg',
+        descripcionCompleta: `Etiquetas personalizadas con tu logo.
+
+▪️ Forma rectangular, con despunta en las esquinas superiores  
+▪️ Tamaño: 5 × 7 cm  
+▪️ Elaboradas en propalcote laminado  
+▪️ Perforadas  
+
+⭐ Ideales para usar en prendas y paquetes. Generan recordación y mejor presentación de tu marca o productos.
+
+📍 Paquete de 60 unidades: $30.000  
+📍 Paquete de 100 unidades: $40.000
+
+📝 Tiempo de producción: 5 días hábiles  
+🚚 Envíos a todo el país desde Medellín`
+      },
+      {
+        categoria: 'etiquetas',
+        etiqueta: 'Etiquetas',
+        titulo: 'ETIQUETA ESTÁNDAR – DESPUNTE SUPERIOR 2',
+        precio: 'Desde 30.000 COP',
+        resumen: 'Etiquetas perforadas (5 × 7 cm) en propalcote laminado personalizadas con tu logo.',
+        imagen: 'FOTOS/ETIQUETAS_Y_STIKERS/ETIQUETA(6).jpg',
+        descripcionCompleta: `Etiquetas personalizadas con tu logo.
+
+▪️ Forma rectangular, con despunta en las esquinas superiores  
+▪️ Tamaño: 5 × 7 cm  
+▪️ Elaboradas en propalcote laminado  
+▪️ Perforadas  
+
+⭐ Ideales para usar en prendas y paquetes. Generan recordación y mejor presentación de tu marca o productos.
+
+📍 Paquete de 60 unidades: $30.000  
+📍 Paquete de 100 unidades: $40.000
+
+📝 Tiempo de producción: 5 días hábiles  
+🚚 Envíos a todo el país desde Medellín`
+      },
+      {
+        categoria: 'etiquetas',
+        etiqueta: 'Etiquetas',
+        titulo: 'ETIQUETA CIRCULAR – 5 CM',
+        precio: 'Desde 30.000 COP',
+        resumen: 'Etiquetas circulares perforadas de 5 cm en propalcote laminado con tu logo.',
+        imagen: 'FOTOS/ETIQUETAS_Y_STIKERS/ETIQUETA(7).jpg',
+        descripcionCompleta: `Etiquetas personalizadas con tu logo.
+
+▪️ Forma circular  
+▪️ Diámetro: 5 cm  
+▪️ Elaboradas en propalcote laminado  
+▪️ Perforadas  
+
+⭐ Ideales para prendas y paquetes. Generan recordación y mejor presentación de tu marca o productos.
+
+📍 Paquete de 50 unidades: $30.000  
+📍 Paquete de 100 unidades: $50.000
+
+📝 Tiempo de producción: 5 días hábiles  
+🚚 Envíos a todo el país desde Medellín`
+      },
+      {
+        categoria: 'etiquetas',
+        etiqueta: 'Etiquetas',
+        titulo: 'RÓTULOS PARA ENVÍOS',
+        precio: 'Desde 18.000 COP',
+        resumen: 'Rótulos adhesivos laminados (9 × 10 cm) con tu logo y datos de envío.',
+        imagen: 'FOTOS/ETIQUETAS_Y_STIKERS/ETIQUETA(8).jpg',
+        descripcionCompleta: `Rótulos personalizados con tu logo y espacios para escribir la información del cliente.
+
+▪️ Tamaño: 9 × 10 cm  
+▪️ Elaborados en adhesivo laminado  
+
+⭐ Ideales para usar en empaques y mejorar la presentación de tu marca o productos.
+
+📍 Paquete de 24 unidades: $18.000  
+📍 Paquete de 96 unidades: $53.000
+
+📝 Tiempo de producción: 5 días hábiles  
+🚚 Envíos a todo el país desde Medellín`
+      },
+      {
+        categoria: 'etiquetas',
+        etiqueta: 'Etiquetas',
+        titulo: 'TARJETA + CHOCOLATE',
+        precio: 'Desde 55.000 COP',
+        resumen: 'Tarjetas laminadas personalizadas + chocolate negro en forma de corazón.',
+        imagen: 'FOTOS/ETIQUETAS_Y_STIKERS/ETIQUETA(9).jpg',
+        descripcionCompleta: `Tarjetas y chocolates personalizados con tu logo.
+
+▪️ Chocolate negro en forma de corazón, con aluminio dorado, plateado, verde o rojo  
+▪️ Tarjetas rectangulares con mensaje de gratitud para tus clientes  
+▪️ Tamaño de tarjeta: 6 × 8 cm (grande) o 4 × 6 cm (pequeña)  
+▪️ Elaboradas en propalcote laminado y selladas con una capa plástica protectora  
+
+⭐ Ideales para obsequiar a tus clientes. Generan recordación y mejoran la presentación de tu marca o productos.
+
+📌 Precios iguales para ambos tamaños de tarjeta:  
+📍 Paquete de 25 unidades: $55.000  
+📍 Paquete de 50 unidades: $100.000
+
+📝 Tiempo de producción: 5 días hábiles  
+🚚 Envíos a todo el país desde Medellín`
+      },
+
+      // 6. FOTOS REVELADAS
+      {
+        categoria: 'fotos',
+        etiqueta: 'Fotos Reveladas',
+        titulo: 'FOTOS • 7×7 CM',
+        precio: 'Desde 24.000 COP',
+        resumen: 'Fotos reveladas en papel fotográfico profesional tamaño cuadrado 7×7 cm.',
+        imagen: 'FOTOS/FOTOS_REVELADAS/FOTOS(1).jpg',
+        descripcionCompleta: `🌟 Fotos reveladas en papel fotográfico profesional.
+
+▪️ 24 FOTOS: $24.000
+▪️ 48 FOTOS: $45.000
+▪️ 70 FOTOS: $59.000
+▪️ 100 FOTOS: $75.000
+
+✅ Unidad a $1.400
+
+📍 Tiempo de producción: 3 días hábiles.
+🎁 Empaque listo para regalar.
+🚚 El cliente asume el costo de envío.`
+      },
+      {
+        categoria: 'fotos',
+        etiqueta: 'Fotos Reveladas',
+        titulo: 'FOTOS • 6×8 CM',
+        precio: 'Desde 25.000 COP',
+        resumen: 'Fotos reveladas en papel fotográfico profesional tamaño 6×8 cm.',
+        imagen: 'FOTOS/FOTOS_REVELADAS/FOTOS(2).jpg',
+        descripcionCompleta: `🌟 Fotos reveladas en papel fotográfico profesional.
+
+▪️ 20 FOTOS: $25.000
+▪️ 40 FOTOS: $45.000
+▪️ 60 FOTOS: $55.000
+▪️ 100 FOTOS: $80.000
+
+✅ Unidad: $1.300
+
+📍 Tiempo de producción: 3 días hábiles.
+🎁 Empaque listo para regalar.
+🚚 El cliente asume el costo de envío.`
+      },
+      {
+        categoria: 'fotos',
+        etiqueta: 'Fotos Reveladas',
+        titulo: 'FOTOS • 7×10 CM',
+        precio: 'Desde 24.000 COP',
+        resumen: 'Fotos reveladas en papel fotográfico profesional tamaño 7×10 cm.',
+        imagen: 'FOTOS/FOTOS_REVELADAS/FOTOS(3).jpg',
+        descripcionCompleta: `🌟 Fotos reveladas en papel fotográfico profesional.
+
+▪️ 16 FOTOS: $24.000
+▪️ 32 FOTOS: $39.000
+▪️ 64 FOTOS: $66.000
+▪️ 100 FOTOS: $92.000
+
+✅ Unidad: $1.500
+
+💌 Puedes comprar adicional sobre carta + tarjeta para escribir un mensaje por $5.000.
+
+📍 Tiempo de producción: 3 días hábiles.
+🎁 Empaque listo para regalar.
+🚚 El cliente asume el costo de envío.`
+      },
+      {
+        categoria: 'fotos',
+        etiqueta: 'Fotos Reveladas',
+        titulo: 'FOTOS • 9×9 CM',
+        precio: 'Desde 34.000 COP',
+        resumen: 'Fotos reveladas en papel fotográfico profesional tamaño 9×9 cm.',
+        imagen: 'FOTOS/FOTOS_REVELADAS/FOTOS(4).jpg',
+        descripcionCompleta: `🌟 Fotos reveladas en papel fotográfico profesional.
+
+▪️ 24 FOTOS: $34.000
+▪️ 36 FOTOS: $47.000
+▪️ 48 FOTOS: $56.000
+▪️ 100 FOTOS: $100.000
+
+✅ Unidad: $1.700
+
+📍 Tiempo de producción: 3 días hábiles.
+🎁 Empaque listo para regalar.
+🚚 El cliente asume el costo de envío.`
+      },
+      {
+        categoria: 'fotos',
+        etiqueta: 'Fotos Reveladas',
+        titulo: 'FOTOS • 9×12 CM',
+        precio: 'Desde 36.000 COP',
+        resumen: 'Fotos reveladas en papel fotográfico profesional tamaño 9×12 cm.',
+        imagen: 'FOTOS/FOTOS_REVELADAS/FOTOS(5).jpg',
+        descripcionCompleta: `🌟 Fotos reveladas en papel fotográfico profesional.
+
+▪️ 20 FOTOS: $36.000
+▪️ 40 FOTOS: $66.000
+▪️ 60 FOTOS: $87.000
+▪️ 100 FOTOS: $130.000
+
+✅ Unidad: $1.800
+
+📍 Tiempo de producción: 3 días hábiles.
+🎁 Empaque listo para regalar.
+🚚 El cliente asume el costo de envío.`
+      },
+      {
+        categoria: 'fotos',
+        etiqueta: 'Fotos Reveladas',
+        titulo: 'FOTOS • 10×15 CM',
+        precio: 'Desde 36.000 COP',
+        resumen: 'Fotos reveladas en papel fotográfico profesional tamaño clásico 10×15 cm.',
+        imagen: 'FOTOS/FOTOS_REVELADAS/FOTOS(6).jpg',
+        descripcionCompleta: `🌟 Fotos reveladas en papel fotográfico profesional.
+
+▪️ 20 FOTOS: $36.000
+▪️ 40 FOTOS: $66.000
+▪️ 60 FOTOS: $87.000
+▪️ 100 FOTOS: $130.000
+
+✅ Unidad: $2.000
+
+📍 Tiempo de producción: 3 días hábiles.
+🎁 Empaque listo para regalar.
+🚚 El cliente asume el costo de envío.`
+      },
+      {
+        categoria: 'fotos',
+        etiqueta: 'Fotos Reveladas',
+        titulo: 'FOTOS • 15×20 CM',
+        precio: 'Desde 28.000 COP',
+        resumen: 'Fotos reveladas en papel fotográfico profesional formato grande 15×20 cm.',
+        imagen: 'FOTOS/FOTOS_REVELADAS/FOTOS(7).jpg',
+        descripcionCompleta: `🌟 Fotos reveladas en papel fotográfico profesional.
+
+▪️ 10 FOTOS: $28.000
+▪️ 20 FOTOS: $54.000
+▪️ 40 FOTOS: $104.000
+
+✅ Unidad: $3.000
+
+📍 Tiempo de producción: 3 días hábiles.
+🎁 Empaque listo para regalar.
+🚚 El cliente asume el costo de envío.`
+      },
+      {
+        categoria: 'fotos',
+        etiqueta: 'Fotos Reveladas',
+        titulo: 'LLAVEROS EN ACRÍLICO',
+        precio: '10.000 COP',
+        resumen: 'Llaveros en acrílico transparente (circular o rectangular) con foto en ambos lados.',
+        imagen: 'FOTOS/FOTOS_REVELADAS/FOTOS(8).jpg',
+        descripcionCompleta: `▪️ Llaveros elaborados en acrílico transparente, con foto en ambos lados
+▪️ Forma: circular o rectangular
+
+🌟 PRECIOS:
+📍 1 llavero: $10.000  
+📍 2 llaveros: $18.000  
+📍 3 llaveros: $27.000  
+📍 4 llaveros: $32.000  
+📍 5 llaveros: $37.000
+
+📍 Tiempo de producción: 3 días hábiles
+🎁 Empaque listo para regalar
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'fotos',
+        etiqueta: 'Fotos Reveladas',
+        titulo: 'FOTOS MAGNÉTICAS',
+        precio: 'Desde 7.000 COP',
+        resumen: 'Fotos imantadas para nevera en 7×7 cm, 5×5 cm circular o 6×17 cm foto tira.',
+        imagen: 'FOTOS/FOTOS_REVELADAS/FOTOS(9).jpg',
+        descripcionCompleta: `🌟 Fotos magnéticas en diferentes tamaños:
+
+▪️ 7x7 cm con borde blanco o despuntadas.
+▪️ 5x5 cm circulares.
+▪️ 6x17 cm foto tira.
+
+🌟 Ideales para colocar en cualquier superficie metálica (por ejemplo, en la nevera).
+
+Precios:
+▪️ 1 FOTO MAGNÉTICA: $7.000
+▪️ 3 FOTOS MAGNÉTICAS: $20.000
+▪️ 5 FOTOS MAGNÉTICAS: $30.000
+
+📍 Tiempo de producción: 3 días hábiles.
+🎁 Empaque listo para regalar.
+🚚 El cliente asume el costo de envío.`
+      },
+      {
+        categoria: 'fotos',
+        etiqueta: 'Fotos Reveladas',
+        titulo: 'ANUARIO MAGNÉTICO',
+        precio: '60.000 COP',
+        resumen: 'Anuario imantado con las 12 fotos de tu bebé (9×9 cm) marcadas del mes #1 al #12.',
+        imagen: 'FOTOS/FOTOS_REVELADAS/FOTOS(10).jpg',
+        descripcionCompleta: `📸 Anuario magnético con las fotos de tu bebé.
+
+Fotos en tamaño 9x9 cm marcadas desde el mes #1 hasta el mes #12.
+Con respaldo magnético, ideal para colocar sobre superficies metálicas, por ejemplo, en la nevera.
+
+📍 Tiempo de producción: 3 días hábiles.
+🎁 Empaque listo para regalar.
+🚚 El cliente asume el costo de envío.`
+      },
+      {
+        categoria: 'fotos',
+        etiqueta: 'Fotos Reveladas',
+        titulo: 'FOTO TIRA • 5×16 CM',
+        precio: 'Desde 3.000 COP',
+        resumen: 'Fotos estilo “Foto cabina” con espacio para 3 fotos reveladas en papel profesional.',
+        imagen: 'FOTOS/FOTOS_REVELADAS/FOTOS(11).jpg',
+        descripcionCompleta: `🌟 Fotos estilo “Foto cabina” reveladas en papel fotográfico profesional.
+🌟 Cada foto tira tiene espacio para 3 fotos. Si se añade texto, tiene un valor adicional.
+
+▪️ 1 FOTO TIRA: $3.000
+▪️ 3 FOTO TIRA: $8.000
+▪️ 5 FOTO TIRA: $12.000
+✅ Unidad: $3.000
+
+📍 Tiempo de producción: 3 días hábiles.
+🎁 Empaque listo para regalar.
+🚚 El cliente asume el costo de envío.`
+      },
+      {
+        categoria: 'fotos',
+        etiqueta: 'Fotos Reveladas',
+        titulo: 'SOBRE CARTAS + FOTOS',
+        precio: 'Desde 23.000 COP',
+        resumen: 'Fotos estilo Polaroid + 1 sobre carta estilo vintage y tarjeta en blanco para mensaje.',
+        imagen: 'FOTOS/FOTOS_REVELADAS/FOTOS(12).png',
+        descripcionCompleta: `🌟 Fotos reveladas en papel fotográfico profesional en estilo Polaroid.
+
+▪️ 16 FOTOS: $23.000
+▪️ 32 FOTOS: $38.000
+
+🌟 Cada paquete incluye:
+💌 1 sobre carta estilo vintage y una tarjetica en blanco para que escribas un lindo mensaje a mano.
+
+✨ Recomendación: Usar marcador marca Sharpie para que no se corra la tinta.
+
+📍 Tiempo de producción: 3 días hábiles.
+🎁 Empaque listo para regalar.
+🚚 El cliente asume el costo de envío.`
+      },
+
+      // 7. GIRASOLES ETERNOS
+      ...[1, 2, 3, 4, 5, 6].map(num => ({
+        categoria: 'girasoles',
+        etiqueta: 'Girasoles',
+        titulo: `GIRASOLES ETERNOS 🌻 – DISEÑO ${num}`,
+        precio: 'Desde 18.000 COP',
+        resumen: 'Ramos de 1 hasta 10 girasoles eternos con mariposa decorativa, aroma y polvo de hadas.',
+        imagen: `FOTOS/GIRASOLES/GIRASOL ${num}.jpeg`,
+        descripcionCompleta: `¡Regala alegría, luz y momentos especiales! 💛
+
+Precios por cantidad:
+🌻 1 girasol: $18.000
+🌻 2 girasoles: $26.000
+🌻 3 girasoles: $34.000
+🌻 4 girasoles: $42.000
+🌻 5 girasoles: $50.000
+🌻 6 girasoles: $58.000
+🌻 7 girasoles: $66.000
+🌻 8 girasoles: $74.000
+🌻 9 girasoles: $82.000
+🌻 10 girasoles: $90.000
+
+✨ Cada arreglo incluye:
+- Mariposa decorativa. 🦋
+- Aroma especial.
+- Polvo de hadas. ✨
+
+🎀 Adicionales:
+- Tarjeta dedicatoria: $1.500`
+      })),
+
+      // 8. REGALOS PERSONALIZABLES
+      {
+        categoria: 'regalos',
+        etiqueta: 'Regalos',
+        titulo: 'CÁPSULA LUCES',
+        precio: '55.000 COP',
+        resumen: 'Cápsula en acrílico (10 × 7 cm) con 2 fotos interiores, luz LED, caja y copias 5 × 7 cm.',
+        imagen: 'FOTOS/REGALOS_PERSONALIZABLES/REGALOS(1).jpg',
+        descripcionCompleta: `▪️ Cápsula en acrílico, tamaño aproximado de 10 × 7 cm, con 2 fotos en su interior y luz LED con baterías  
+▪️ Incluye las mismas 2 fotos del interior en tamaño 5 × 7 cm  
+▪️ Incluye caja  
+
+📍 Tiempo de producción: 3 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'regalos',
+        etiqueta: 'Regalos',
+        titulo: 'PORTARRETRATO LIBRO',
+        precio: '80.000 COP',
+        resumen: 'Portarretrato en madera de pino (18 × 23 cm cerrado) con 2 fotos 15 × 20 cm y vinilo dorado.',
+        imagen: 'FOTOS/REGALOS_PERSONALIZABLES/REGALOS(2).jpg',
+        descripcionCompleta: `▪️ Tamaño: 18 × 23 cm cerrado  
+▪️ Elaborado en madera de pino  
+▪️ Espacio para 2 fotos tamaño 15 × 20 cm  
+▪️ Personalizado en la cara interior y exterior con texto en vinilo adhesivo dorado  
+
+⭐ Personalizable a tu gusto:
+- Foto por ambos lados
+- Foto y calendario
+
+📍 Tiempo de elaboración: 5 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'regalos',
+        etiqueta: 'Regalos',
+        titulo: 'PORTARRETRATO DOBLE',
+        precio: '75.000 COP',
+        resumen: 'Madera de pino 20 × 20 cm con foto principal, 2 fotos con ganchitos y carta posterior.',
+        imagen: 'FOTOS/REGALOS_PERSONALIZABLES/REGALOS(3).jpg',
+        descripcionCompleta: `▪️ Elaborado en madera de pino, tamaño 20 × 20 cm  
+▪️ Espacio para 1 foto principal y 2 fotos colgadas con ganchitos  
+▪️ Madera personalizada con frase en vinilo adhesivo color dorado  
+▪️ En la parte posterior del portarretrato se incluye una carta tamaño 18 × 18 cm  
+
+📍 Tiempo de elaboración: 3 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'regalos',
+        etiqueta: 'Regalos',
+        titulo: 'PLACA SPOTIFY',
+        precio: '40.000 COP',
+        resumen: 'Placa en acrílico (10 × 15 cm) con base en pino, foto, código de Spotify y 2 copias 5 × 7 cm.',
+        imagen: 'FOTOS/REGALOS_PERSONALIZABLES/REGALOS(4).jpg',
+        descripcionCompleta: `▪️ Placa en acrílico transparente tamaño 10 × 15 cm, con base en madera de pino  
+▪️ Personalizada con foto en papel fotográfico profesional y código de la canción o playlist de Spotify que desees, en vinilo adhesivo negro  
+▪️ Incluye 2 copias de la misma foto de la placa en tamaño 5 × 7 cm  
+🌟 También puedes personalizarla a tu gusto con un mensaje y una foto.
+
+📍 Tiempo de producción: 3 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'regalos',
+        etiqueta: 'Regalos',
+        titulo: 'PLACA HEXAGONAL',
+        precio: '35.000 COP',
+        resumen: 'Placa hexagonal en acrílico (15 cm alto) con base en pino, foto y mensaje en vinilo.',
+        imagen: 'FOTOS/REGALOS_PERSONALIZABLES/REGALOS(5).jpg',
+        descripcionCompleta: `▪️ Placa en acrílico transparente  
+▪️ Tamaño: 15 cm de alto, con base en madera de pino  
+▪️ Personalizable con una foto revelada en papel fotográfico profesional y un mensaje en vinilo adhesivo negro  
+🌟 Se envía la misma foto de la placa en tamaño 5 × 7 cm, con borde negro o blanco  
+
+📍 Tiempo de elaboración: 3 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'regalos',
+        etiqueta: 'Regalos',
+        titulo: 'PLACA COLLAGE',
+        precio: '55.000 COP',
+        resumen: 'Placa en acrílico (15 × 20 cm) con base en pino, 3 fotos y mensaje o Spotify dorado.',
+        imagen: 'FOTOS/REGALOS_PERSONALIZABLES/REGALOS(6).jpg',
+        descripcionCompleta: `▪️ Placa en acrílico transparente tamaño 15 × 20 cm, con base de madera de pino  
+▪️ Lleva 3 fotos; incluye copias de estas en tamaño 5 × 7 cm  
+▪️ Puedes personalizarla con un mensaje corto, fecha, nombres o código de Spotify  
+🌟 El texto o código de Spotify se realiza en vinilo adhesivo dorado.
+
+📍 Tiempo de producción: 3 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'regalos',
+        etiqueta: 'Regalos',
+        titulo: 'BASE FLORERO',
+        precio: '52.000 COP',
+        resumen: 'Base en madera de pino con foto 9 × 13 cm, copia 5 × 7 cm y frase en vinilo dorado.',
+        imagen: 'FOTOS/REGALOS_PERSONALIZABLES/REGALOS(7).jpg',
+        descripcionCompleta: `▪️ Base elaborada en madera de pino, con espacio para una foto tamaño 9 × 13 cm  
+▪️ Incluye la misma foto en tamaño 5 × 7 cm  
+▪️ Personalizable con una frase corta o nombres en vinilo adhesivo dorado  
+
+📍 Tiempo de elaboración: 5 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'regalos',
+        etiqueta: 'Regalos',
+        titulo: 'BASE VELITA',
+        precio: '52.000 COP',
+        resumen: 'Base en madera de pino con foto 10 × 12 cm, copia 5 × 7 cm y 2 velitas pebetero.',
+        imagen: 'FOTOS/REGALOS_PERSONALIZABLES/REGALOS(8).jpg',
+        descripcionCompleta: `▪️ Base elaborada en madera de pino, con espacio para una foto tamaño 10 × 12 cm  
+▪️ Incluye la misma foto en tamaño 5 × 7 cm  
+▪️ Incluye 2 velitas blancas tipo pebetero  
+▪️ Personalizable con una frase corta o nombres en vinilo adhesivo dorado  
+
+📍 Tiempo de elaboración: 3 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'regalos',
+        etiqueta: 'Regalos',
+        titulo: 'TENDEDERO LUCES',
+        precio: 'Desde 50.000 COP',
+        resumen: 'Tendedero en madera de pino (32 × 20 cm) con 10 fotos, 10 ganchitos y luces LED opcionales.',
+        imagen: 'FOTOS/REGALOS_PERSONALIZABLES/REGALOS(9).jpg',
+        descripcionCompleta: `▪️ Tendedero tamaño 32 × 20 cm, elaborado en madera de pino  
+▪️ Incluye 10 ganchitos de madera y luces LED con baterías de referencia CR2032  
+▪️ Incluye 10 fotos tamaño 5 × 5 cm, en papel fotográfico profesional  
+▪️ Madera personalizable con una frase corta en vinilo adhesivo dorado  
+
+🌟 Tendedero con luces: $57.000  
+🌟 Tendedero sin luces: $50.000
+
+📍 Tiempo de elaboración: 3 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'regalos',
+        etiqueta: 'Regalos',
+        titulo: 'TENDEDERO CUBOS',
+        precio: '95.000 COP',
+        resumen: 'Base en madera de pino (20 × 18 cm) con 2 cubos giratorios de madera y 8 fotos.',
+        imagen: 'FOTOS/REGALOS_PERSONALIZABLES/REGALOS(10).jpg',
+        descripcionCompleta: `▪️ Tamaño: 20 × 18 cm, elaborado en madera de pino  
+▪️ Incluye 2 cubos giratorios de madera; cada cara lleva 1 foto  
+▪️ Incluye 8 fotos tamaño 6,5 × 6,5 cm, reveladas en papel fotográfico profesional  
+▪️ Se envían las mismas fotos de los cubos en tamaño 5 × 7 cm  
+▪️ Madera personalizable con una frase corta en vinilo adhesivo dorado  
+
+📍 Tiempo de elaboración: 5 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'regalos',
+        etiqueta: 'Regalos',
+        titulo: 'PORTARRETRATO MAGNÉTICO',
+        precio: '55.000 COP',
+        resumen: 'Portarretrato 20 × 25 cm con respaldo magnético + 10 fotos magnéticas de 5 × 5 cm.',
+        imagen: 'FOTOS/REGALOS_PERSONALIZABLES/REGALOS(11).jpg',
+        descripcionCompleta: `▪️ Portarretrato tamaño 20 × 25 cm, con moldura blanca en pasta y respaldo magnético  
+▪️ Incluye 10 fotos magnéticas tamaño 5 × 5 cm, reveladas en papel fotográfico profesional  
+
+🌟 Puedes comprar más fotos para ir variando tu portarretrato.  
+🌟 Paquete de 10 fotos magnéticas de 5 × 5 cm: $25.000
+
+📍 Tiempo de producción: 3 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'regalos',
+        etiqueta: 'Regalos',
+        titulo: 'PORTARRETRATO NETFLIX',
+        precio: '50.000 COP',
+        resumen: 'Portarretrato 20 × 25 cm con moldura negra personalizado con foto y texto estilo Netflix.',
+        imagen: 'FOTOS/REGALOS_PERSONALIZABLES/REGALOS(12).jpg',
+        descripcionCompleta: `▪️ Portarretrato tamaño 20 × 25 cm, con moldura en pasta color negro  
+▪️ Personalizado con foto y texto en estilo Netflix  
+▪️ Incluye las mismas fotos del diseño en tamaño 5 × 7 cm  
+
+📍 Tiempo de producción: 3 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'regalos',
+        etiqueta: 'Regalos',
+        titulo: 'TENDEDERO VENTANAS',
+        precio: '110.000 COP',
+        resumen: 'Tendedero en madera de pino con ventanitas giratorias para 8 fotos + texto en vinilo dorado.',
+        imagen: 'FOTOS/REGALOS_PERSONALIZABLES/REGALOS(13).jpg',
+        descripcionCompleta: `▪️ Tendedero elaborado en madera de pino  
+▪️ Capacidad para 8 fotos (cada ventanita gira)  
+▪️ Incluye las mismas 8 fotos del tendedero en tamaño 5 × 7 cm  
+▪️ Madera personalizable con un texto corto o nombres en vinilo adhesivo dorado  
+▪️ Fotos reveladas en papel fotográfico profesional  
+
+📍 Tiempo de elaboración: 3 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+
+      // 9. RELICARIOS
+      {
+        categoria: 'relicarios',
+        etiqueta: 'Relicarios',
+        titulo: 'RELICARIO CAJITA (Cadena o Llavero)',
+        precio: '55.000 COP',
+        resumen: 'Relicario tipo cajita en acero inoxidable con 2 fotos interiores + 2 copias 5 × 7 cm.',
+        imagen: 'FOTOS/RELICARIOS/RELICARIO (1).jpg',
+        descripcionCompleta: `▪️ Relicarios, cadenas y llaveros elaborados en acero inoxidable.  
+▪️ Se entregan en una cajita blanca con cinta de color e instrucciones para su cuidado.  
+▪️ Incluye las mismas 2 fotos del relicario en tamaño 5 × 7 cm.
+
+📌 Confirma si lo deseas como cadena o llavero.  
+⚠️ Al ser una pieza de fantasía, es delicada y requiere cuidado. No tiene garantía.
+
+📍 Tiempo de producción: 3 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'relicarios',
+        etiqueta: 'Relicarios',
+        titulo: 'RELICARIO ÓVALO (Cadena o Llavero)',
+        precio: '55.000 COP',
+        resumen: 'Relicario ovalado en acero inoxidable con foto interior + copia en tamaño 5 × 7 cm.',
+        imagen: 'FOTOS/RELICARIOS/RELICARIO (2).jpg',
+        descripcionCompleta: `▪️ Relicarios, cadenas y llaveros elaborados en acero inoxidable.  
+▪️ Se entregan en una cajita blanca con cinta de color e instrucciones para su cuidado.  
+▪️ Incluye una foto del relicario en tamaño 5 × 7 cm.
+
+📌 Confirma si lo deseas como cadena o llavero.  
+⚠️ Al ser una pieza de fantasía, es delicada y requiere cuidado. No tiene garantía.
+
+📍 Tiempo de producción: 3 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'relicarios',
+        etiqueta: 'Relicarios',
+        titulo: 'RELICARIO CIRCULAR (Cadena o Llavero)',
+        precio: '55.000 COP',
+        resumen: 'Relicario circular en acero inoxidable con 2 fotos interiores + 2 copias 5 × 7 cm.',
+        imagen: 'FOTOS/RELICARIOS/RELICARIO (3).jpg',
+        descripcionCompleta: `▪️ Relicarios, cadenas y llaveros elaborados en acero inoxidable.  
+▪️ Se entregan en una cajita blanca con cinta de color e instrucciones para su cuidado.  
+▪️ Incluye las mismas 2 fotos del relicario en tamaño 5 × 7 cm.
+
+📌 Confirma si lo deseas como cadena o llavero.  
+⚠️ Al ser una pieza de fantasía, es delicada y requiere cuidado. No tiene garantía.
+
+📍 Tiempo de producción: 3 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'relicarios',
+        etiqueta: 'Relicarios',
+        titulo: 'RELICARIO CORAZÓN (Cadena o Llavero)',
+        precio: '55.000 COP',
+        resumen: 'Relicario en forma de corazón en acero inoxidable con 2 fotos + 2 copias 5 × 7 cm.',
+        imagen: 'FOTOS/RELICARIOS/RELICARIO (4).jpg',
+        descripcionCompleta: `▪️ Relicarios, cadenas y llaveros elaborados en acero inoxidable.  
+▪️ Se entregan en una cajita blanca con cinta de color e instrucciones para su cuidado.  
+▪️ Incluye las mismas 2 fotos del relicario en tamaño 5 × 7 cm.
+
+📌 Confirma si lo deseas como cadena o llavero.  
+⚠️ Al ser una pieza de fantasía, es delicada y requiere cuidado. No tiene garantía.
+
+📍 Tiempo de producción: 3 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+
+      // 10. ROSAS ETERNAS
+      ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map(num => ({
+        categoria: 'rosas',
+        etiqueta: 'Rosas',
+        titulo: `RAMO DE ROSAS ETERNAS – DISEÑO ${num}`,
+        precio: 'Cotizar diseño',
+        resumen: 'Rosas hechas a mano en cinta de satén, decoradas con mariposas doradas y corona.',
+        imagen: `FOTOS/ROSAS/ROSAS ${num}.jpeg`,
+        descripcionCompleta: `🌹 Rosas eternas hechas a mano pétalo por pétalo en cinta de satén de alta calidad.
+
+✨ Incluye mariposas decorativas, aroma especial, polvo de hadas y envoltura elegante.
+💡 Disponibles en el color y cantidad de rosas que desees.
+
+📍 Tiempo de producción: 3 a 5 días hábiles.
+🎁 Empaque listo para regalar.
+🚚 El cliente asume el costo de envío.`
+      })),
+
+      // 11. SUBLIMACIÓN
+      {
+        categoria: 'sublimacion',
+        etiqueta: 'Sublimación',
+        titulo: 'TOTE BAG',
+        precio: '35.000 COP',
+        resumen: 'Bolsa en tela poliéster sublimable (30 × 40 cm) personalizada con foto, mensaje o logo.',
+        imagen: 'FOTOS/SUBLIMACION/SUBLIMACION (1).jpg',
+        descripcionCompleta: `▪️ Tote bag / bolsa en tela  
+▪️ Elaborada en poliéster sublimable, tamaño aproximado de 30 × 40 cm  
+▪️ Personalizada con foto, mensaje, logo o diseño  
+
+📍 Tiempo de producción: 4 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'sublimacion',
+        etiqueta: 'Sublimación',
+        titulo: 'ROMPECABEZAS • Tabloide',
+        precio: '60.000 COP',
+        resumen: 'Rompecabezas 31×45 cm (~250 fichas) con imagen guía, foto 5×7 cm, cajita y dulce.',
+        imagen: 'FOTOS/SUBLIMACION/SUBLIMACION (2).jpg',
+        descripcionCompleta: `🧩 Rompecabezas tamaño 31x45 cm (armado).
+
+▪️ Fichas de cartón industrial sublimado (aproximadamente 250 fichas, varía según disponibilidad).
+▪️ Incluye la misma imagen del rompecabezas en papel fotográfico como guía para armarlo.
+▪️ 1 foto adicional tamaño 5x7 cm.
+▪️ Incluye cajita + dulce (según disponibilidad).
+
+📍 Tiempo de producción: 4 días hábiles.
+🎁 Empaque listo para regalar.
+🚚 El cliente asume el costo de envío.`
+      },
+      {
+        categoria: 'sublimacion',
+        etiqueta: 'Sublimación',
+        titulo: 'ROMPECABEZAS • Carta',
+        precio: '50.000 COP',
+        resumen: 'Rompecabezas 21×30 cm (~80 fichas) con imagen guía, foto 5×7 cm, cajita y dulce.',
+        imagen: 'FOTOS/SUBLIMACION/SUBLIMACION (3).jpg',
+        descripcionCompleta: `🧩 Rompecabezas tamaño 21x30 cm (armado).
+
+▪️ Fichas de cartón industrial sublimado (80 fichas aproximadamente, varía según disponibilidad).
+▪️ Incluye la misma imagen del rompecabezas en papel fotográfico como guía para armarlo.
+▪️ 1 foto adicional tamaño 5x7 cm.
+▪️ Incluye cajita + dulce (según disponibilidad).
+
+📍 Tiempo de producción: 3 días hábiles.
+🎁 Empaque listo para regalar.
+🚚 El cliente asume el costo de envío.`
+      },
+      {
+        categoria: 'sublimacion',
+        etiqueta: 'Sublimación',
+        titulo: 'COJÍN PERSONALIZADO',
+        precio: '55.000 COP',
+        resumen: 'Cojín 40 × 40 cm en tela sublimable con relleno incluido, personalizado con foto o texto.',
+        imagen: 'FOTOS/SUBLIMACION/SUBLIMACION (4).jpg',
+        descripcionCompleta: `▪️ Cojín tamaño 40 × 40 cm en tela sublimable  
+▪️ Personalizado con foto, texto, imagen o logo  
+▪️ Incluye relleno. Respaldo con color según combine con la imagen del frente y según disponibilidad  
+
+📍 Tiempo de producción: 3 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'sublimacion',
+        etiqueta: 'Sublimación',
+        titulo: 'MUG PERSONALIZADO',
+        precio: '20.000 COP',
+        resumen: 'Mug blanco sublimable personalizado con foto, texto, logo o imagen.',
+        imagen: 'FOTOS/SUBLIMACION/SUBLIMACION (5).jpg',
+        descripcionCompleta: `▪️ Mug blanco sublimable  
+▪️ Personalizado con foto, texto, logo o imagen  
+
+📍 Tiempo de producción: 4 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'sublimacion',
+        etiqueta: 'Sublimación',
+        titulo: 'BOTILITO METÁLICO',
+        precio: '50.000 COP',
+        resumen: 'Botilito metálico blanco sublimable de 750 ml personalizado con foto, frase o logo.',
+        imagen: 'FOTOS/SUBLIMACION/SUBLIMACION (6).jpg',
+        descripcionCompleta: `▪️ Botilito metálico blanco sublimable, capacidad de 750 ml  
+▪️ Personalizado con foto, frase, texto, imagen o logo  
+
+📍 Tiempo de producción: 4 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      },
+      {
+        categoria: 'sublimacion',
+        etiqueta: 'Sublimación',
+        titulo: 'PAD MOUSE',
+        precio: '20.000 COP',
+        resumen: 'Pad mouse sublimable de 21 cm personalizable con logo, foto, imagen o frase.',
+        imagen: 'FOTOS/SUBLIMACION/SUBLIMACION (7).jpg',
+        descripcionCompleta: `▪️ Pad mouse tamaño 21 cm, sublimable  
+▪️ Personalizable con logo, foto, imagen o frase  
+
+📍 Tiempo de producción: 4 días hábiles  
+🎁 Empaque listo para regalar  
+🚚 El cliente asume el costo de envío`
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // VARIABLES DE ESTADO Y FUNCIONES PRINCIPALES
+    // -------------------------------------------------------------------------
+    let categoriaActual = 'todos';
+    let terminoBusqueda = '';
+    let listaActualRenderizada = [];
+    let itemModalActual = null;
+
+    function normalizarTexto(texto) {
+      return (texto || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function generarUrlWhatsApp(item) {
+      const descripcionLimpia = item.descripcionCompleta.trim();
+      const mensaje =
+        `¡Hola ValuArt! \u2728 Estoy interesado/a en este producto:\n\n` +
+        `\u{1F381} *${item.titulo}*\n` +
+        `\u{1F4C2} Categoría: ${item.etiqueta}\n` +
+        `\u{1F4B0} Precio: ${item.precio}\n\n` +
+        `\u{1F4DD} *Descripción:*\n${descripcionLimpia}\n\n` +
+        `¿Me podrías confirmar disponibilidad para hacer mi pedido?`;
+      return `https://api.whatsapp.com/send?phone=573332564955&text=${encodeURIComponent(mensaje)}`;
+    }
+
+    function renderProductos() {
+      const grid = document.getElementById('productGrid');
+      const subtitle = document.getElementById('categorySubtitle');
+      grid.innerHTML = '';
+
+      const query = normalizarTexto(terminoBusqueda.trim());
+
+      listaActualRenderizada = productos.filter(p => {
+        const coincideTexto =
+          !query ||
+          normalizarTexto(p.titulo).includes(query) ||
+          normalizarTexto(p.etiqueta).includes(query) ||
+          normalizarTexto(p.resumen).includes(query) ||
+          normalizarTexto(p.descripcionCompleta).includes(query) ||
+          normalizarTexto(p.precio).includes(query);
+
+        if (query) return coincideTexto;
+        return categoriaActual === 'todos' ? true : p.categoria === categoriaActual;
+      });
+
+      if (query) {
+        subtitle.textContent = `Resultados para "${terminoBusqueda.trim()}": ${listaActualRenderizada.length} producto(s) encontrado(s)`;
+      } else {
+        subtitle.textContent = categoriaActual === 'todos'
+          ? `Mostrando todos nuestros diseños exclusivos (${listaActualRenderizada.length})`
+          : `Mostrando ${listaActualRenderizada.length} diseño(s) en esta categoría`;
+      }
+
+      if (listaActualRenderizada.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-3xl p-8 sm:p-12 text-center border border-brand-200 shadow-sm">
+            <div class="w-16 h-16 rounded-full bg-brand-50 text-brand-500 flex items-center justify-center mx-auto mb-4">
+              <i class="fas fa-search text-2xl"></i>
+            </div>
+            <h3 class="text-lg font-bold text-gray-800 mb-1">No encontramos productos con "${terminoBusqueda}"</h3>
+            <p class="text-sm text-gray-500 mb-5">Intenta buscar con otra palabra como "fotos", "desayuno", "rosas" o "álbum".</p>
+            <button onclick="limpiarBuscador()" class="btn-brand-pink text-white font-semibold px-6 py-2.5 rounded-full text-sm cursor-pointer">
+              Ver todos los productos
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      listaActualRenderizada.forEach((item, index) => {
+        const waUrl = generarUrlWhatsApp(item);
+
+        const card = document.createElement('div');
+        card.className = 'product-card fade-in-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-brand-100 flex flex-col';
+        card.innerHTML = `
+          <div class="relative w-full h-72 bg-gradient-to-b from-brand-50/70 via-white to-brand-50/40 flex items-center justify-center p-3 border-b border-brand-100/70 cursor-pointer group" onclick="abrirModal(${index})">
+            <img src="${item.imagen}" alt="${item.titulo}" loading="lazy" class="product-photo-crisp max-w-full max-h-full w-auto h-auto object-contain rounded-xl shadow-sm transition-transform duration-300 group-hover:scale-[1.03]">
+            <span class="absolute bottom-2.5 right-2.5 bg-white/90 text-gray-600 text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-sm border border-brand-100 flex items-center gap-1 opacity-90 group-hover:text-brand-600">
+              <i class="fas fa-expand-alt text-brand-500"></i> Ampliar
+            </span>
+          </div>
+
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="bg-brand-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">${item.etiqueta}</span>
+                <span class="bg-brand-50 text-brand-600 text-xs font-extrabold px-2.5 py-0.5 rounded-full border border-brand-200">${item.precio}</span>
+              </div>
+              <h3 class="font-bold text-gray-800 text-base sm:text-lg mb-1.5 leading-snug">${item.titulo}</h3>
+              <p class="text-gray-500 text-xs sm:text-sm mb-4 line-clamp-2">${item.resumen}</p>
+            </div>
+            <div class="flex flex-col gap-2 pt-1">
+              <button onclick="abrirModal(${index})" class="w-full bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-semibold py-2.5 rounded-xl text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                <i class="fas fa-align-left text-brand-500"></i> Ver foto y descripción
+              </button>
+              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="w-full btn-brand-pink text-white text-center font-semibold py-2.5 rounded-xl text-sm flex items-center justify-center gap-2">
+                <i class="fab fa-whatsapp text-base"></i> Pedir por WhatsApp
+              </a>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // BUSCADOR Y FILTROS
+    // -------------------------------------------------------------------------
+    function buscarProductos(valor) {
+      terminoBusqueda = valor;
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (valor.trim().length > 0) {
+        clearBtn.classList.remove('hidden');
+        clearBtn.classList.add('flex');
+      } else {
+        clearBtn.classList.add('hidden');
+        clearBtn.classList.remove('flex');
+      }
+      renderProductos();
+    }
+
+    function busquedaRapida(palabra) {
+      const input = document.getElementById('searchInput');
+      input.value = palabra;
+      buscarProductos(palabra);
+    }
+
+    function limpiarBuscador() {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      buscarProductos('');
+      input.focus();
+    }
+
+    function filterCategory(cat, btnEl) {
+      categoriaActual = cat;
+
+      const input = document.getElementById('searchInput');
+      if (input && input.value.trim() !== '') {
+        input.value = '';
+        terminoBusqueda = '';
+        const clearBtn = document.getElementById('clearSearchBtn');
+        clearBtn.classList.add('hidden');
+        clearBtn.classList.remove('flex');
+      }
+
+      document.querySelectorAll('.story-btn').forEach(btn => {
+        btn.classList.remove('active-cat');
+      });
+
+      if (btnEl) {
+        btnEl.classList.add('active-cat');
+      }
+
+      renderProductos();
+
+      const catalogoSection = document.getElementById('catalogo');
+      if (catalogoSection) {
+        catalogoSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // MODALES Y VISOR DE IMÁGENES
+    // -------------------------------------------------------------------------
+    function abrirModal(index) {
+      const item = listaActualRenderizada[index];
+      if (!item) return;
+
+      itemModalActual = item;
+      document.getElementById('modalImg').src = item.imagen;
+      document.getElementById('modalBadge').textContent = item.etiqueta;
+      document.getElementById('modalTitle').textContent = item.titulo;
+      document.getElementById('modalPrice').textContent = item.precio;
+      document.getElementById('modalBody').textContent = item.descripcionCompleta;
+      document.getElementById('modalWaBtn').href = generarUrlWhatsApp(item);
+
+      const modal = document.getElementById('descModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function cerrarModal() {
+      const modal = document.getElementById('descModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function abrirZoomImagen() {
+      if (!itemModalActual) return;
+      document.getElementById('lightboxImg').src = itemModalActual.imagen;
+      document.getElementById('lightboxCaption').textContent = `${itemModalActual.titulo} • ${itemModalActual.precio}`;
+      const lightbox = document.getElementById('photoLightbox');
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+    }
+
+    function cerrarZoomImagen() {
+      const lightbox = document.getElementById('photoLightbox');
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+    }
+
+    document.getElementById('descModal').addEventListener('click', function(e) {
+      if (e.target === this) cerrarModal();
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        const lightbox = document.getElementById('photoLightbox');
+        const descModal = document.getElementById('descModal');
+        if (!lightbox.classList.contains('hidden')) {
+          cerrarZoomImagen();
+        } else if (!descModal.classList.contains('hidden')) {
+          cerrarModal();
+        } else if (mobileMenu.classList.contains('active')) {
+          toggleMenu();
+        }
+      }
+    });
+
+    // -------------------------------------------------------------------------
+    // INICIALIZACIÓN
+    // -------------------------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProductos();
+    });
+  </script>
+</body>
+</html>
