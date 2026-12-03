@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,222 +8,1310 @@
   <!-- ÍCONO DE LA PESTAÑA DEL NAVEGADOR (FAVICON) -->
   <link rel="icon" type="image/png" href="logos/logo.PNG">
 
-  <!-- TAILWIND CSS & CONFIGURACIÓN DE COLORES -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              50: '#fff1f5',
-              100: '#ffe4ed',
-              200: '#fecddb',
-              500: '#F383A7',
-              600: '#e05984',
-              700: '#c83b68',
-            }
-          }
-        }
-      }
-    }
-  </script>
-
-  <!-- ICONOS FONT AWESOME -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <!-- ESTILOS PERSONALIZADOS -->
+  <!-- TODOS LOS ESTILOS INTEGRADOS (NO DEPENDE DE INTERNET EXTERNO) -->
   <style>
+    :root {
+      --brand-50: #fff1f5;
+      --brand-100: #ffe4ed;
+      --brand-200: #fecddb;
+      --brand-500: #F383A7;
+      --brand-600: #e05984;
+      --brand-700: #c83b68;
+      --bg-page: #FFF9FA;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background-color: var(--brand-500);
+      color: #ffffff;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    button {
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    img, video {
+      display: block;
+      max-width: 100%;
+    }
+
+    .icon-svg {
+      width: 1.15em;
+      height: 1.15em;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* ANIMACIÓN MENÚ HAMBURGUESA */
+    /* DEGRADADO ROSA SUPERIOR */
+    .top-pink-aura {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 150px;
+      background: linear-gradient(to bottom, rgba(243, 131, 167, 0.25), rgba(243, 131, 167, 0.08), transparent);
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    /* ===================================================================== */
+    /* 1. BARRA DE NAVEGACIÓN                                                */
+    /* ===================================================================== */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(254, 205, 219, 0.7);
+      transition: all 0.3s ease;
+    }
+
+    #navbar.menu-active-nav {
+      background: #ffffff;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-container {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo-box {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #ffffff 0%, var(--brand-50) 55%, rgba(254, 228, 237, 0.8) 100%);
+      border-radius: 16px;
+      padding: 6px;
+      border: 2px solid var(--brand-200);
+      box-shadow: 0 4px 12px rgba(243, 131, 167, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .brand-link:hover .brand-logo-box {
+      transform: scale(1.05);
+    }
+
+    .brand-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: #1f2937;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-name span {
+      color: var(--brand-500);
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-pill-btn {
+      background: linear-gradient(135deg, rgba(255, 241, 245, 0.95) 0%, rgba(254, 205, 219, 0.45) 50%, rgba(255, 255, 255, 0.95) 100%);
+      border: 1px solid rgba(243, 131, 167, 0.38);
+      padding: 8px 18px;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #374151;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      transition: all 0.25s ease;
+    }
+
+    .nav-pill-btn:hover {
+      background: linear-gradient(135deg, rgba(254, 205, 219, 0.75) 0%, rgba(255, 241, 245, 0.95) 100%);
+      border-color: var(--brand-500);
+      color: var(--brand-600);
+      transform: translateY(-1px);
+    }
+
+    .desktop-actions {
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ig-circle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      background-color: var(--brand-50);
+      border: 1px solid var(--brand-200);
+      color: var(--brand-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .ig-circle-btn:hover {
+      background-color: var(--brand-100);
+      transform: scale(1.06);
+    }
+
+    .btn-brand-pink {
+      background: linear-gradient(135deg, #F383A7 0%, #e05984 55%, #f79ab8 100%);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 6px 16px -2px rgba(243, 131, 167, 0.48);
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-brand-pink:hover {
+      background: linear-gradient(135deg, #e05984 0%, #F383A7 65%, #f9a8c3 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px -2px rgba(243, 131, 167, 0.6);
+    }
+
+    .nav-contact-btn {
+      padding: 8px 20px;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+    }
+
+    .mobile-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ig-mobile-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: var(--brand-50);
+      border: 1px solid var(--brand-200);
+      color: var(--brand-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #menuBtn {
+      width: 44px;
+      height: 44px;
+      background-color: var(--brand-500);
+      color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(243, 131, 167, 0.4);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      padding: 10px;
+    }
+
     .bar {
-      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+      width: 22px;
+      height: 2.5px;
+      background-color: #ffffff;
+      border-radius: 9999px;
+      transition: transform 0.35s ease, opacity 0.25s ease;
     }
-    .menu-open .bar-top {
-      transform: translateY(8px) rotate(45deg);
-    }
-    .menu-open .bar-middle {
+    .menu-open .bar-top { transform: translateY(7.5px) rotate(45deg); }
+    .menu-open .bar-middle { opacity: 0; transform: translateX(-8px); }
+    .menu-open .bar-bottom { transform: translateY(-7.5px) rotate(-45deg); }
+
+    #menuBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(31, 7, 16, 0.35);
+      backdrop-filter: blur(4px);
       opacity: 0;
-      transform: translateX(-10px);
+      pointer-events: none;
+      transition: opacity 0.3s ease;
     }
-    .menu-open .bar-bottom {
-      transform: translateY(-8px) rotate(-45deg);
+    #menuBackdrop.active {
+      opacity: 1;
+      pointer-events: auto;
     }
 
     #mobileMenu {
-      transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease-in-out;
+      background-color: #FFF5F8;
+      border-bottom: 1px solid var(--brand-200);
+      box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.15);
       max-height: 0;
       opacity: 0;
       overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.3s ease;
     }
     #mobileMenu.active {
       max-height: 460px;
       opacity: 1;
     }
 
-    /* BOTONES DE NAVEGACIÓN SUPERIOR */
-    .nav-pill-btn {
-      background: linear-gradient(135deg, rgba(255, 241, 245, 0.9) 0%, rgba(254, 205, 219, 0.4) 50%, rgba(255, 255, 255, 0.95) 100%);
-      border: 1px solid rgba(243, 131, 167, 0.35);
-      backdrop-filter: blur(6px);
-      letter-spacing: 0.03em;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .nav-pill-btn:hover {
-      background: linear-gradient(135deg, rgba(254, 205, 219, 0.7) 0%, rgba(255, 241, 245, 0.95) 100%);
-      border-color: rgba(243, 131, 167, 0.65);
-      color: #e05984;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 14px -3px rgba(243, 131, 167, 0.25);
+    .mobile-menu-inner {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    /* BOTÓN ROSADO PRINCIPAL */
-    .btn-brand-pink {
-      background: linear-gradient(135deg, #F383A7 0%, #e05984 55%, #f79ab8 100%);
-      box-shadow: 0 6px 16px -2px rgba(243, 131, 167, 0.45);
-      transition: all 0.3s ease;
-    }
-    .btn-brand-pink:hover {
-      background: linear-gradient(135deg, #e05984 0%, #F383A7 60%, #fecddb 100%);
-      transform: translateY(-1px);
-      box-shadow: 0 10px 20px -1px rgba(243, 131, 167, 0.55);
+    .mobile-menu-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 4px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #374151;
+      border-bottom: 1px solid var(--brand-100);
     }
 
-    /* CÍRCULO DEL LOGO PRINCIPAL CON FONDO ROSADO DESVANECIDO */
+    .mobile-menu-wa {
+      margin-top: 6px;
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+    }
+
+    @media (min-width: 768px) {
+      .brand-logo-box { width: 62px; height: 62px; }
+      .brand-name { font-size: 1.3rem; }
+      .desktop-nav { display: flex; }
+      .desktop-actions { display: flex; }
+      .mobile-actions { display: none; }
+      #mobileMenu { display: none; }
+    }
+
+    /* ===================================================================== */
+    /* 2. SECCIÓN PORTADA / HÉROE                                            */
+    /* ===================================================================== */
+    .hero-section {
+      position: relative;
+      padding: 104px 16px 52px;
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.04);
+      opacity: 0.9;
+    }
+
+    .hero-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(255, 249, 250, 0.45), rgba(255, 249, 250, 0.3), var(--bg-page));
+      backdrop-filter: blur(2px);
+    }
+
+    .hero-content {
+      max-width: 896px;
+      width: 100%;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 18px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--brand-700);
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(243, 131, 167, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    /* LOGO CIRCULAR CON FONDO ROSADO DESVANECIDO */
+    .hero-logo-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-logo-glow {
+      position: absolute;
+      inset: -6px;
+      background: linear-gradient(135deg, #F383A7, #f472b6, #fcd34d);
+      border-radius: 9999px;
+      filter: blur(8px);
+      opacity: 0.75;
+    }
+
     .hero-logo-circle {
+      position: relative;
+      width: 156px;
+      height: 156px;
+      border-radius: 9999px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 4px solid #ffffff;
+      overflow: hidden;
       background: radial-gradient(circle at center, #fff9fb 0%, #ffe6ef 58%, #fecddb 100%);
       box-shadow:
         inset 0 0 26px rgba(243, 131, 167, 0.35),
         0 20px 35px -10px rgba(243, 131, 167, 0.35);
+      transition: transform 0.4s ease;
     }
+
+    .hero-logo-circle:hover {
+      transform: scale(1.04);
+    }
+
     .hero-logo-blend {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
       mix-blend-mode: multiply;
       -webkit-mask-image: radial-gradient(circle, #000000 48%, transparent 68%);
       mask-image: radial-gradient(circle, #000000 48%, transparent 68%);
     }
 
-    /* BURBUJAS DE CATEGORÍA */
+    .hero-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 24px 20px;
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 20px 40px -12px rgba(243, 131, 167, 0.2);
+      max-width: 672px;
+      width: 100%;
+    }
+
+    .hero-card p {
+      color: #1f2937;
+      font-size: 0.95rem;
+      font-weight: 500;
+      line-height: 1.65;
+    }
+
+    .hero-card strong {
+      color: var(--brand-600);
+      font-weight: 700;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .hero-btn-primary, .hero-btn-secondary {
+      width: 100%;
+      padding: 14px 26px;
+      border-radius: 9999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .hero-btn-secondary {
+      background-color: rgba(255, 255, 255, 0.95);
+      color: #1f2937;
+      border: 1px solid var(--brand-200);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      transition: background-color 0.2s ease;
+    }
+
+    .hero-btn-secondary:hover {
+      background-color: #ffffff;
+    }
+
+    @media (min-width: 640px) {
+      .hero-logo-circle { width: 184px; height: 184px; }
+      .hero-card { padding: 32px 36px; border-radius: 36px; }
+      .hero-card p { font-size: 1.05rem; }
+      .hero-buttons { flex-direction: row; }
+      .hero-btn-primary, .hero-btn-secondary { width: auto; }
+    }
+
+    @media (min-width: 768px) {
+      .hero-section { padding: 144px 24px 76px; min-height: 600px; }
+      .hero-logo-circle { width: 216px; height: 216px; }
+    }
+
+    /* ===================================================================== */
+    /* 3. SECCIÓN CATEGORÍAS (VIDEO DE FONDO + BURBUJAS)                     */
+    /* ===================================================================== */
+    .categories-section {
+      position: relative;
+      padding: 48px 12px;
+      background-color: #1F0710;
+      border-top: 1px solid rgba(254, 205, 219, 0.4);
+      border-bottom: 1px solid rgba(254, 205, 219, 0.4);
+      overflow: hidden;
+    }
+
+    .categories-video-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .categories-video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.55;
+    }
+
+    .categories-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 25% 15%, rgba(243, 131, 167, 0.35), transparent 55%),
+        radial-gradient(circle at 75% 85%, rgba(219, 39, 119, 0.3), transparent 55%),
+        linear-gradient(to bottom, rgba(31, 7, 16, 0.78), rgba(31, 7, 16, 0.48), rgba(31, 7, 16, 0.82));
+    }
+
+    .categories-container {
+      max-width: 1152px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 10;
+    }
+
+    .categories-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .categories-line {
+      width: 44px;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--brand-500), transparent);
+    }
+
+    .categories-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #fce7f3;
+      text-align: center;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px 8px;
+      justify-items: center;
+    }
+
+    .story-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: #ffffff;
+    }
+
     .story-ring {
       background: linear-gradient(135deg, #F383A7 0%, #fca5a5 50%, #ffffff 100%);
       padding: 2.5px;
       border-radius: 9999px;
       box-shadow: 0 8px 20px -3px rgba(243, 131, 167, 0.5);
-      transition: all 0.3s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
+
     .story-btn:hover .story-ring,
     .story-btn.active-cat .story-ring {
       transform: scale(1.08);
       box-shadow: 0 12px 25px -2px rgba(243, 131, 167, 0.85);
     }
-    .cat-icon {
+
+    .story-inner {
+      width: 56px;
+      height: 56px;
+      background-color: rgba(255, 255, 255, 0.96);
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #ffffff;
       color: #C8748E;
-      transition: color 0.3s ease;
+      transition: color 0.25s ease;
     }
-    .story-btn:hover .cat-icon,
-    .story-btn.active-cat .cat-icon {
-      color: #F383A7;
+
+    .story-inner svg {
+      width: 22px;
+      height: 22px;
     }
-    .story-btn.active-cat span.cat-label {
-      color: #F383A7 !important;
+
+    .story-btn:hover .story-inner,
+    .story-btn.active-cat .story-inner {
+      color: var(--brand-500);
+    }
+
+    .cat-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-align: center;
+      line-height: 1.2;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+    }
+
+    .story-btn.active-cat .cat-label {
+      color: var(--brand-500);
       font-weight: 800;
     }
 
-    /* NITIDEZ PARA FOTOS COMPLETAS */
-    .product-photo-crisp {
-      image-rendering: -webkit-optimize-contrast;
-      image-rendering: high-quality;
+    @media (min-width: 640px) {
+      .categories-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 16px; }
+      .story-inner { width: 66px; height: 66px; }
+      .story-inner svg { width: 25px; height: 25px; }
+      .cat-label { font-size: 0.75rem; }
     }
 
-    /* ANIMACIÓN DE ENTRADA DE TARJETAS */
-    .fade-in-card {
+    @media (min-width: 768px) {
+      .categories-section { padding: 60px 16px; }
+      .categories-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .story-inner { width: 72px; height: 72px; }
+    }
+
+    /* ===================================================================== */
+    /* 4. CATÁLOGO Y BUSCADOR                                                */
+    /* ===================================================================== */
+    .catalog-section {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 40px 16px 64px;
+      scroll-margin-top: 76px;
+    }
+
+    .search-box-card {
+      background-color: #ffffff;
+      padding: 16px;
+      border-radius: 24px;
+      border: 1px solid rgba(254, 205, 219, 0.9);
+      box-shadow: 0 10px 25px -5px rgba(243, 131, 167, 0.12);
+      margin-bottom: 28px;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon-left {
+      position: absolute;
+      left: 14px;
+      color: var(--brand-500);
+      pointer-events: none;
+      display: flex;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 13px 44px;
+      background-color: rgba(255, 241, 245, 0.65);
+      color: #1f2937;
+      font-size: 0.95rem;
+      border-radius: 16px;
+      border: 1px solid var(--brand-200);
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    #searchInput:focus {
+      background-color: #ffffff;
+      border-color: var(--brand-500);
+      box-shadow: 0 0 0 4px rgba(243, 131, 167, 0.16);
+    }
+
+    #clearSearchBtn {
+      position: absolute;
+      right: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      background-color: var(--brand-100);
+      color: var(--brand-700);
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    #clearSearchBtn.visible {
+      display: flex;
+    }
+
+    .suggestions-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-top: 12px;
+    }
+
+    .suggestions-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+    }
+
+    .suggestion-pill {
+      flex-shrink: 0;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background-color: var(--brand-50);
+      color: var(--brand-700);
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid rgba(254, 205, 219, 0.8);
+      transition: background-color 0.2s ease;
+    }
+
+    .suggestion-pill:hover {
+      background-color: var(--brand-100);
+    }
+
+    .catalog-header {
+      margin-bottom: 22px;
+    }
+
+    .catalog-header h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .catalog-header p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    #productGrid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    @media (min-width: 640px) {
+      #productGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 1024px) {
+      #productGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    /* TARJETA DE PRODUCTO */
+    .product-card {
+      background-color: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--brand-100);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
       animation: fadeInCard 0.35s ease-out forwards;
     }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 30px -8px rgba(243, 131, 167, 0.22);
+    }
+
+    .card-img-box {
+      position: relative;
+      width: 100%;
+      height: 280px;
+      background: linear-gradient(to bottom, rgba(255, 241, 245, 0.75), #ffffff, rgba(255, 241, 245, 0.45));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      border-bottom: 1px solid rgba(255, 228, 237, 0.8);
+      cursor: pointer;
+    }
+
+    .product-photo-crisp {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      transition: transform 0.3s ease;
+    }
+
+    .card-img-box:hover .product-photo-crisp {
+      transform: scale(1.03);
+    }
+
+    .expand-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #4b5563;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      border: 1px solid var(--brand-100);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .card-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tag-badge {
+      background-color: var(--brand-500);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 9999px;
+    }
+
+    .price-badge {
+      background-color: var(--brand-50);
+      color: var(--brand-600);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      border: 1px solid var(--brand-200);
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #1f2937;
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    .card-summary {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-card-detail {
+      width: 100%;
+      background-color: var(--brand-50);
+      color: var(--brand-700);
+      border: 1px solid var(--brand-200);
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-card-detail:hover {
+      background-color: var(--brand-100);
+    }
+
+    .btn-card-wa {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background-color: #ffffff;
+      border-radius: 24px;
+      padding: 40px 20px;
+      text-align: center;
+      border: 1px solid var(--brand-200);
+    }
+
     @keyframes fadeInCard {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===================================================================== */
+    /* 5. MODAL DE DETALLE Y LIGHTBOX                                        */
+    /* ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background-color: #ffffff;
+      border-radius: 24px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--brand-200);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+      animation: fadeInCard 0.25s ease-out;
+    }
+
+    .modal-img-area {
+      position: relative;
+      width: 100%;
+      height: 290px;
+      background: linear-gradient(to bottom, var(--brand-50), #ffffff, rgba(255, 241, 245, 0.5));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      flex-shrink: 0;
+      border-bottom: 1px solid var(--brand-100);
+      cursor: zoom-in;
+    }
+
+    .modal-close-x {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.95);
+      color: #1f2937;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+      border: 1px solid var(--brand-100);
+    }
+
+    .modal-tag-left {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background-color: var(--brand-500);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 9999px;
+    }
+
+    .modal-scroll-body {
+      padding: 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--brand-100);
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+
+    .modal-title-row h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .modal-desc-text {
+      font-size: 0.88rem;
+      color: #374151;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+
+    .modal-footer-bar {
+      padding: 14px 18px;
+      background-color: rgba(255, 241, 245, 0.85);
+      border-top: 1px solid var(--brand-100);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-modal-close {
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid #d1d5db;
+      background-color: #ffffff;
+      color: #374151;
+      font-weight: 700;
+      font-size: 0.875rem;
+    }
+
+    .btn-modal-wa {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.875rem;
+    }
+
+    /* LIGHTBOX PANTALLA COMPLETA */
+    #photoLightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.94);
+    }
+    #photoLightbox.open {
+      display: flex;
+    }
+
+    .lightbox-close-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 10;
+      padding: 10px 16px;
+      border-radius: 9999px;
+      background-color: #ffffff;
+      color: #111827;
+      font-weight: 800;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lightbox-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    #lightboxImg {
+      max-width: 95vw;
+      max-height: 80vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 16px;
+    }
+
+    #lightboxCaption {
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* ===================================================================== */
+    /* 6. PIE DE PÁGINA Y BOTÓN FLOTANTE                                     */
+    /* ===================================================================== */
+    footer {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffe4ed 0%, #ffd6e4 50%, #ffeaf1 100%);
+      border-top: 2px solid rgba(254, 205, 219, 0.85);
+    }
+
+    .footer-container {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 36px 16px 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      text-align: center;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-socials {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .footer-pill {
+      background: rgba(255, 255, 255, 0.88);
+      color: #1f2937;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      border: 1px solid rgba(254, 205, 219, 0.9);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .footer-pill:hover {
+      background: #ffffff;
+      color: var(--brand-600);
+    }
+
+    .footer-copy p:first-child {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: rgba(200, 59, 104, 0.88);
+    }
+
+    .footer-copy p:last-child {
+      font-size: 0.72rem;
+      color: rgba(200, 59, 104, 0.7);
+      margin-top: 2px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-container {
+        flex-direction: row;
+        text-align: left;
+        padding: 36px 16px;
       }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      .footer-brand { flex-direction: row; }
+      .footer-copy { text-align: right; }
+    }
+
+    .floating-wa-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 30;
+      width: 56px;
+      height: 56px;
+      background-color: #22c55e;
+      color: #ffffff;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(34, 197, 94, 0.45);
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .floating-wa-btn:hover {
+      background-color: #16a34a;
+      transform: scale(1.08);
+    }
+
+    .floating-wa-btn svg {
+      width: 30px;
+      height: 30px;
     }
   </style>
 </head>
 
-<body class="bg-[#FFF9FA] text-gray-800 font-sans antialiased selection:bg-brand-500 selection:text-white overflow-x-hidden">
+<body>
 
-  <!-- DEGRADADO ROSA SUPERIOR -->
-  <div class="fixed top-0 left-0 right-0 h-36 md:h-48 bg-gradient-to-b from-brand-500/25 via-brand-500/10 to-transparent pointer-events-none z-30"></div>
-
-  <!-- FONDO BORROSO AL ABRIR MENÚ MÓVIL -->
-  <div id="menuBackdrop" onclick="toggleMenu()" class="fixed inset-0 z-40 bg-[#1F0710]/30 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 md:hidden"></div>
+  <div class="top-pink-aura"></div>
+  <div id="menuBackdrop" onclick="toggleMenu()"></div>
 
   <!-- ===================================================================== -->
   <!-- 1. BARRA DE NAVEGACIÓN                                                -->
   <!-- ===================================================================== -->
-  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-brand-100/60 backdrop-blur-md bg-white/85">
-    <div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between">
+  <header id="navbar">
+    <div class="nav-container">
       
-      <!-- LOGO -->
-      <a href="#inicio" class="flex items-center gap-2.5 group">
-        <div class="relative w-12 h-12 md:w-16 md:h-16 bg-gradient-to-br from-white via-brand-50 to-brand-100/70 rounded-2xl p-1.5 border-2 border-brand-200 shadow-md shadow-brand-500/15 flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-105">
-          <img src="logos/logo.PNG" alt="ValuArt Logo" class="w-full h-full object-contain mix-blend-multiply">
+      <a href="#inicio" class="brand-link">
+        <div class="brand-logo-box">
+          <img src="logos/logo.PNG" alt="ValuArt Logo">
         </div>
-        <span class="font-bold text-lg md:text-xl text-gray-800 tracking-tight">Valu<span class="text-brand-500">Art</span></span>
+        <span class="brand-name">Valu<span>Art</span></span>
       </a>
 
-      <!-- MENÚ DESKTOP -->
-      <nav class="hidden md:flex items-center gap-2.5">
-        <a href="#inicio" class="nav-pill-btn px-5 py-2 rounded-full text-xs font-bold text-gray-700 uppercase">Inicio</a>
-        <a href="#categorias" class="nav-pill-btn px-5 py-2 rounded-full text-xs font-bold text-gray-700 uppercase">Categorías</a>
-        <a href="#catalogo" class="nav-pill-btn px-5 py-2 rounded-full text-xs font-bold text-gray-700 uppercase">Catálogo</a>
-        <a href="#contacto" class="nav-pill-btn px-5 py-2 rounded-full text-xs font-bold text-gray-700 uppercase">Contacto</a>
+      <nav class="desktop-nav">
+        <a href="#inicio" class="nav-pill-btn">Inicio</a>
+        <a href="#categorias" class="nav-pill-btn">Categorías</a>
+        <a href="#catalogo" class="nav-pill-btn">Catálogo</a>
+        <a href="#contacto" class="nav-pill-btn">Contacto</a>
       </nav>
 
-      <!-- BOTONES ACCIÓN DESKTOP -->
-      <div class="hidden md:flex items-center gap-2.5">
-        <a href="https://www.instagram.com/valuart_04?cnvx=MXh4cGp4ZnpwYXBreg==" target="_blank" rel="noopener noreferrer" aria-label="Instagram ValuArt" class="w-10 h-10 rounded-full bg-brand-50 hover:bg-brand-100 border border-brand-200 text-brand-600 flex items-center justify-center transition-transform hover:scale-105">
-          <i class="fab fa-instagram text-lg"></i>
+      <div class="desktop-actions">
+        <a href="https://www.instagram.com/valuart_04?cnvx=MXh4cGp4ZnpwYXBreg==" target="_blank" rel="noopener noreferrer" aria-label="Instagram ValuArt" class="ig-circle-btn">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
         </a>
-        <a href="https://api.whatsapp.com/send?phone=573332564955&text=Hola%20ValuArt,%20me%20gustar%C3%ADa%20informaci%C3%B3n" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 btn-brand-pink text-white font-semibold px-5 py-2 rounded-full text-sm">
-          <i class="fab fa-whatsapp text-base"></i>
+        <a href="https://api.whatsapp.com/send?phone=573332564955&text=Hola%20ValuArt,%20me%20gustar%C3%ADa%20informaci%C3%B3n" target="_blank" rel="noopener noreferrer" class="btn-brand-pink nav-contact-btn">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
           <span>Contactar</span>
         </a>
       </div>
 
-      <!-- BOTONES ACCIÓN MÓVIL -->
-      <div class="flex md:hidden items-center gap-2">
-        <a href="https://www.instagram.com/valuart_04?cnvx=MXh4cGp4ZnpwYXBreg==" target="_blank" rel="noopener noreferrer" aria-label="Instagram ValuArt" class="w-10 h-10 rounded-xl bg-brand-50 border border-brand-200 text-brand-600 flex items-center justify-center shadow-sm active:scale-95 transition-transform">
-          <i class="fab fa-instagram text-lg"></i>
+      <div class="mobile-actions">
+        <a href="https://www.instagram.com/valuart_04?cnvx=MXh4cGp4ZnpwYXBreg==" target="_blank" rel="noopener noreferrer" aria-label="Instagram ValuArt" class="ig-mobile-btn">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
         </a>
-        <button id="menuBtn" aria-label="Abrir menú" class="relative w-11 h-11 bg-brand-500 hover:bg-brand-600 text-white rounded-xl shadow-md flex flex-col justify-center items-center gap-[6px] p-2.5 focus:outline-none transition-colors">
-          <span class="bar bar-top w-6 h-[2.5px] bg-white rounded-full"></span>
-          <span class="bar bar-middle w-6 h-[2.5px] bg-white rounded-full"></span>
-          <span class="bar bar-bottom w-6 h-[2.5px] bg-white rounded-full"></span>
+        <button id="menuBtn" aria-label="Abrir menú">
+          <span class="bar bar-top"></span>
+          <span class="bar bar-middle"></span>
+          <span class="bar bar-bottom"></span>
         </button>
       </div>
     </div>
 
     <!-- MENÚ DESPLEGABLE MÓVIL -->
-    <div id="mobileMenu" class="md:hidden bg-[#FFF5F8] border-b border-brand-200 shadow-2xl">
-      <div class="px-5 py-5 flex flex-col gap-3 text-base font-medium text-gray-700">
-        <a href="#inicio" onclick="toggleMenu()" class="flex items-center gap-3 py-2 text-brand-700 font-semibold border-b border-brand-100">
-          <i class="fas fa-home w-5 text-brand-500"></i> Inicio
-        </a>
-        <a href="#categorias" onclick="toggleMenu()" class="flex items-center gap-3 py-2 hover:text-brand-500 border-b border-brand-100">
-          <i class="fas fa-th-large w-5 text-brand-500"></i> Categorías
-        </a>
-        <a href="#catalogo" onclick="toggleMenu(); setTimeout(() => document.getElementById('searchInput').focus(), 400);" class="flex items-center gap-3 py-2 hover:text-brand-500 border-b border-brand-100">
-          <i class="fas fa-search w-5 text-brand-500"></i> Buscar Productos
-        </a>
-        <a href="https://www.instagram.com/valuart_04?cnvx=MXh4cGp4ZnpwYXBreg==" target="_blank" rel="noopener noreferrer" onclick="toggleMenu()" class="flex items-center gap-3 py-2 hover:text-brand-500 border-b border-brand-100">
-          <i class="fab fa-instagram w-5 text-brand-500"></i> Instagram (@valuart_04)
-        </a>
-        <a href="https://api.whatsapp.com/send?phone=573332564955&text=Hola%20ValuArt,%20deseo%20hacer%20un%20pedido" target="_blank" rel="noopener noreferrer" class="mt-1 w-full bg-brand-500 text-white text-center py-3 rounded-xl font-semibold shadow-md flex items-center justify-center gap-2">
-          <i class="fab fa-whatsapp text-xl"></i> Escribir al WhatsApp
+    <div id="mobileMenu">
+      <div class="mobile-menu-inner">
+        <a href="#inicio" onclick="toggleMenu()" class="mobile-menu-link">Inicio</a>
+        <a href="#categorias" onclick="toggleMenu()" class="mobile-menu-link">Categorías</a>
+        <a href="#catalogo" onclick="toggleMenu(); setTimeout(() => document.getElementById('searchInput').focus(), 350);" class="mobile-menu-link">Buscar Productos</a>
+        <a href="https://www.instagram.com/valuart_04?cnvx=MXh4cGp4ZnpwYXBreg==" target="_blank" rel="noopener noreferrer" onclick="toggleMenu()" class="mobile-menu-link">Instagram (@valuart_04)</a>
+        <a href="https://api.whatsapp.com/send?phone=573332564955&text=Hola%20ValuArt,%20deseo%20hacer%20un%20pedido" target="_blank" rel="noopener noreferrer" class="btn-brand-pink mobile-menu-wa">
+          Escribir al WhatsApp
         </a>
       </div>
     </div>
@@ -232,188 +1320,145 @@
   <!-- ===================================================================== -->
   <!-- 2. SECCIÓN PORTADA / HÉROE                                            -->
   <!-- ===================================================================== -->
-  <section id="inicio" class="relative pt-24 pb-12 md:pt-36 md:pb-20 px-4 flex flex-col items-center justify-center overflow-hidden min-h-[520px] md:min-h-[620px]">
-    <div class="absolute inset-0 z-0">
-      <img src="portada/portada.PNG" alt="Portada ValuArt Fondo" class="w-full h-full object-cover object-center scale-105 opacity-90 filter brightness-95">
-      <div class="absolute inset-0 bg-gradient-to-b from-[#FFF9FA]/40 via-[#FFF9FA]/25 to-[#FFF9FA] backdrop-blur-[2px]"></div>
+  <section id="inicio" class="hero-section">
+    <div class="hero-bg-wrap">
+      <img src="portada/portada.PNG" alt="Portada ValuArt Fondo">
+      <div class="hero-bg-overlay"></div>
     </div>
 
-    <div class="max-w-4xl w-full mx-auto text-center space-y-4 md:space-y-6 relative z-10">
-      
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 md:px-6 md:py-2 rounded-full bg-white/75 text-brand-700 text-xs md:text-sm font-semibold tracking-wide shadow-lg shadow-brand-500/10 backdrop-blur-md">
-        <i class="fas fa-sparkles text-brand-500"></i> Inspiración & Arte Hecho a Mano
+    <div class="hero-content">
+      <div class="hero-pill">
+        <span> Inspiración & Arte Hecho a Mano</span>
       </div>
 
-      <!-- LOGO CIRCULAR CON FONDO ROSADO DESVANECIDO SIN BORDES CUADRADOS -->
-      <div class="flex justify-center my-2">
-        <div class="relative group">
-          <div class="absolute -inset-1.5 bg-gradient-to-r from-brand-500 via-pink-400 to-amber-300 rounded-full blur opacity-75 group-hover:opacity-100 transition duration-500"></div>
-          <div class="relative w-36 h-36 sm:w-44 sm:h-44 md:w-56 md:h-56 hero-logo-circle rounded-full p-2 sm:p-3 flex items-center justify-center border-4 border-white overflow-hidden transform group-hover:scale-105 transition-all duration-500">
-            <img src="logos/logo.PNG" alt="Logo ValuArt Grande" class="w-full h-full object-contain hero-logo-blend">
-          </div>
+      <!-- LOGO CIRCULAR CON FONDO ROSADO DESVANECIDO -->
+      <div class="hero-logo-wrap">
+        <div class="hero-logo-glow"></div>
+        <div class="hero-logo-circle">
+          <img src="logos/logo.PNG" alt="Logo ValuArt Grande" class="hero-logo-blend">
         </div>
       </div>
 
-      <div class="bg-white/70 backdrop-blur-md p-6 sm:p-8 md:p-10 rounded-3xl md:rounded-[2.5rem] border border-white/80 shadow-2xl shadow-brand-500/15 max-w-2xl mx-auto ring-1 ring-brand-500/15">
-        <p class="text-gray-800 text-sm sm:text-base md:text-lg font-medium leading-relaxed">
-          Creamos detalles inolvidables hechos a mano: <strong class="text-brand-600 font-bold">Anchetas personalizadas</strong>, <strong class="text-brand-600 font-bold">Desayunos sorpresa</strong>, <strong class="text-brand-600 font-bold">Rosas eternas</strong>, <strong class="text-brand-600 font-bold">Álbumes y Sublimación</strong> con el toque único que mereces.
+      <div class="hero-card">
+        <p>
+          Creamos detalles inolvidables hechos a mano: <strong>Anchetas personalizadas</strong>, <strong>Desayunos sorpresa</strong>, <strong>Rosas eternas</strong>, <strong>Álbumes y Sublimación</strong> con el toque único que mereces.
         </p>
 
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-5">
-          <a href="https://api.whatsapp.com/send?phone=573332564955&text=Hola%20ValuArt,%20quiero%20un%20pedido%20personalizado" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto btn-brand-pink text-white font-semibold px-7 py-3.5 rounded-full flex items-center justify-center gap-2 text-sm md:text-base">
-            <i class="fab fa-whatsapp text-xl"></i>
+        <div class="hero-buttons">
+          <a href="https://api.whatsapp.com/send?phone=573332564955&text=Hola%20ValuArt,%20quiero%20un%20pedido%20personalizado" target="_blank" rel="noopener noreferrer" class="btn-brand-pink hero-btn-primary">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
             <span>Hacer Pedido Personalizado</span>
           </a>
-          <a href="#catalogo" class="w-full sm:w-auto bg-white/95 hover:bg-white text-gray-800 font-semibold px-7 py-3.5 rounded-full border border-brand-200 shadow-sm transition-all text-center text-sm md:text-base">
+          <a href="#catalogo" class="hero-btn-secondary">
             Ver Catálogo
           </a>
         </div>
       </div>
-
     </div>
   </section>
 
   <!-- ===================================================================== -->
   <!-- 3. SECCIÓN CATEGORÍAS (11 CATEGORÍAS + TODOS)                         -->
   <!-- ===================================================================== -->
-  <section id="categorias" class="relative py-12 md:py-16 border-y border-brand-200/40 overflow-hidden bg-[#1F0710]">
-    
-    <!-- VIDEO DE FONDO -->
-    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-      <video autoplay loop muted playsinline class="w-full h-full object-cover object-center opacity-60 filter brightness-110 contrast-105">
+  <section id="categorias" class="categories-section">
+    <div class="categories-video-wrap">
+      <video autoplay loop muted playsinline>
         <source src="video/video.mp4" type="video/mp4">
       </video>
     </div>
+    <div class="categories-overlay"></div>
 
-    <!-- AURAS DE LUZ ROSADA -->
-    <div class="absolute inset-0 z-0 pointer-events-none">
-      <div class="absolute -top-24 left-1/4 w-96 h-96 bg-brand-500/35 rounded-full blur-3xl"></div>
-      <div class="absolute -bottom-24 right-1/4 w-96 h-96 bg-pink-600/30 rounded-full blur-3xl"></div>
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-56 bg-gradient-to-r from-brand-500/20 via-pink-400/25 to-brand-500/20 blur-2xl"></div>
-      <div class="absolute inset-0 bg-gradient-to-b from-[#1F0710]/75 via-[#1F0710]/40 to-[#1F0710]/80"></div>
-    </div>
-
-    <div class="max-w-6xl mx-auto px-3 sm:px-4 relative z-10">
-      
-      <div class="flex items-center justify-center gap-3 mb-7 md:mb-10">
-        <span class="w-10 md:w-12 h-[1.5px] bg-gradient-to-r from-transparent via-brand-500 to-transparent"></span>
-        <h2 class="text-center text-xs md:text-sm font-bold uppercase tracking-widest text-pink-100 drop-shadow-md">
-          FILTRAR POR CATEGORÍA
-        </h2>
-        <span class="w-10 md:w-12 h-[1.5px] bg-gradient-to-r from-transparent via-brand-500 to-transparent"></span>
+    <div class="categories-container">
+      <div class="categories-header">
+        <span class="categories-line"></span>
+        <h2 class="categories-title">FILTRAR POR CATEGORÍA</h2>
+        <span class="categories-line"></span>
       </div>
 
-      <!-- CUADRÍCULA DE CATEGORÍAS -->
-      <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-y-5 sm:gap-y-7 gap-x-2 sm:gap-x-4 justify-items-center">
-        
-        <button onclick="filterCategory('todos', this)" class="story-btn active-cat flex flex-col items-center gap-2 cursor-pointer group focus:outline-none">
-          <div class="story-ring">
-            <div class="w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] bg-white/95 rounded-full flex items-center justify-center border-2 border-white shadow-xl">
-              <i class="fas fa-border-all cat-icon text-lg md:text-xl"></i>
-            </div>
-          </div>
-          <span class="cat-label text-[10px] sm:text-xs font-bold text-white tracking-tight text-center drop-shadow-md leading-tight">TODOS</span>
+      <div class="categories-grid">
+        <button onclick="filterCategory('todos', this)" class="story-btn active-cat">
+          <div class="story-ring"><div class="story-inner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </div></div>
+          <span class="cat-label">TODOS</span>
         </button>
 
-        <button onclick="filterCategory('albumes', this)" class="story-btn flex flex-col items-center gap-2 cursor-pointer group focus:outline-none">
-          <div class="story-ring">
-            <div class="w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] bg-white/95 rounded-full flex items-center justify-center border-2 border-white shadow-xl">
-              <i class="fas fa-book-open cat-icon text-lg md:text-xl"></i>
-            </div>
-          </div>
-          <span class="cat-label text-[10px] sm:text-xs font-bold text-white tracking-tight text-center drop-shadow-md leading-tight">ÁLBUMES</span>
+        <button onclick="filterCategory('albumes', this)" class="story-btn">
+          <div class="story-ring"><div class="story-inner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div></div>
+          <span class="cat-label">ÁLBUMES</span>
         </button>
 
-        <button onclick="filterCategory('anchetas', this)" class="story-btn flex flex-col items-center gap-2 cursor-pointer group focus:outline-none">
-          <div class="story-ring">
-            <div class="w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] bg-white/95 rounded-full flex items-center justify-center border-2 border-white shadow-xl">
-              <i class="fas fa-gift cat-icon text-lg md:text-xl"></i>
-            </div>
-          </div>
-          <span class="cat-label text-[10px] sm:text-xs font-bold text-white tracking-tight text-center drop-shadow-md leading-tight">ANCHETAS</span>
+        <button onclick="filterCategory('anchetas', this)" class="story-btn">
+          <div class="story-ring"><div class="story-inner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          </div></div>
+          <span class="cat-label">ANCHETAS</span>
         </button>
 
-        <button onclick="filterCategory('desayunos', this)" class="story-btn flex flex-col items-center gap-2 cursor-pointer group focus:outline-none">
-          <div class="story-ring">
-            <div class="w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] bg-white/95 rounded-full flex items-center justify-center border-2 border-white shadow-xl">
-              <i class="fas fa-utensils cat-icon text-lg md:text-xl"></i>
-            </div>
-          </div>
-          <span class="cat-label text-[10px] sm:text-xs font-bold text-white tracking-tight text-center drop-shadow-md leading-tight">DESAYUNOS</span>
+        <button onclick="filterCategory('desayunos', this)" class="story-btn">
+          <div class="story-ring"><div class="story-inner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+          </div></div>
+          <span class="cat-label">DESAYUNOS</span>
         </button>
 
-        <button onclick="filterCategory('cajitas', this)" class="story-btn flex flex-col items-center gap-2 cursor-pointer group focus:outline-none">
-          <div class="story-ring">
-            <div class="w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] bg-white/95 rounded-full flex items-center justify-center border-2 border-white shadow-xl">
-              <i class="fas fa-box-open cat-icon text-lg md:text-xl"></i>
-            </div>
-          </div>
-          <span class="cat-label text-[10px] sm:text-xs font-bold text-white tracking-tight text-center drop-shadow-md leading-tight">CAJITAS</span>
+        <button onclick="filterCategory('cajitas', this)" class="story-btn">
+          <div class="story-ring"><div class="story-inner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </div></div>
+          <span class="cat-label">CAJITAS</span>
         </button>
 
-        <button onclick="filterCategory('etiquetas', this)" class="story-btn flex flex-col items-center gap-2 cursor-pointer group focus:outline-none">
-          <div class="story-ring">
-            <div class="w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] bg-white/95 rounded-full flex items-center justify-center border-2 border-white shadow-xl">
-              <i class="fas fa-tags cat-icon text-lg md:text-xl"></i>
-            </div>
-          </div>
-          <span class="cat-label text-[10px] sm:text-xs font-bold text-white tracking-tight text-center drop-shadow-md leading-tight">ETIQUETAS</span>
+        <button onclick="filterCategory('etiquetas', this)" class="story-btn">
+          <div class="story-ring"><div class="story-inner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          </div></div>
+          <span class="cat-label">ETIQUETAS</span>
         </button>
 
-        <button onclick="filterCategory('fotos', this)" class="story-btn flex flex-col items-center gap-2 cursor-pointer group focus:outline-none">
-          <div class="story-ring">
-            <div class="w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] bg-white/95 rounded-full flex items-center justify-center border-2 border-white shadow-xl">
-              <i class="fas fa-camera-retro cat-icon text-lg md:text-xl"></i>
-            </div>
-          </div>
-          <span class="cat-label text-[10px] sm:text-xs font-bold text-white tracking-tight text-center drop-shadow-md leading-tight">FOTOS REVELADAS</span>
+        <button onclick="filterCategory('fotos', this)" class="story-btn">
+          <div class="story-ring"><div class="story-inner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </div></div>
+          <span class="cat-label">FOTOS REVELADAS</span>
         </button>
 
-        <button onclick="filterCategory('girasoles', this)" class="story-btn flex flex-col items-center gap-2 cursor-pointer group focus:outline-none">
-          <div class="story-ring">
-            <div class="w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] bg-white/95 rounded-full flex items-center justify-center border-2 border-white shadow-xl">
-              <i class="fas fa-sun cat-icon text-lg md:text-xl"></i>
-            </div>
-          </div>
-          <span class="cat-label text-[10px] sm:text-xs font-bold text-white tracking-tight text-center drop-shadow-md leading-tight">GIRASOLES</span>
+        <button onclick="filterCategory('girasoles', this)" class="story-btn">
+          <div class="story-ring"><div class="story-inner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </div></div>
+          <span class="cat-label">GIRASOLES</span>
         </button>
 
-        <button onclick="filterCategory('regalos', this)" class="story-btn flex flex-col items-center gap-2 cursor-pointer group focus:outline-none">
-          <div class="story-ring">
-            <div class="w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] bg-white/95 rounded-full flex items-center justify-center border-2 border-white shadow-xl">
-              <i class="fas fa-wand-magic-sparkles cat-icon text-lg md:text-xl"></i>
-            </div>
-          </div>
-          <span class="cat-label text-[10px] sm:text-xs font-bold text-white tracking-tight text-center drop-shadow-md leading-tight">REGALOS</span>
+        <button onclick="filterCategory('regalos', this)" class="story-btn">
+          <div class="story-ring"><div class="story-inner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+          </div></div>
+          <span class="cat-label">REGALOS</span>
         </button>
 
-        <button onclick="filterCategory('relicarios', this)" class="story-btn flex flex-col items-center gap-2 cursor-pointer group focus:outline-none">
-          <div class="story-ring">
-            <div class="w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] bg-white/95 rounded-full flex items-center justify-center border-2 border-white shadow-xl">
-              <i class="fas fa-heart cat-icon text-lg md:text-xl"></i>
-            </div>
-          </div>
-          <span class="cat-label text-[10px] sm:text-xs font-bold text-white tracking-tight text-center drop-shadow-md leading-tight">RELICARIOS</span>
+        <button onclick="filterCategory('relicarios', this)" class="story-btn">
+          <div class="story-ring"><div class="story-inner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div></div>
+          <span class="cat-label">RELICARIOS</span>
         </button>
 
-        <button onclick="filterCategory('rosas', this)" class="story-btn flex flex-col items-center gap-2 cursor-pointer group focus:outline-none">
-          <div class="story-ring">
-            <div class="w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] bg-white/95 rounded-full flex items-center justify-center border-2 border-white shadow-xl">
-              <i class="fas fa-spa cat-icon text-lg md:text-xl"></i>
-            </div>
-          </div>
-          <span class="cat-label text-[10px] sm:text-xs font-bold text-white tracking-tight text-center drop-shadow-md leading-tight">ROSAS</span>
+        <button onclick="filterCategory('rosas', this)" class="story-btn">
+          <div class="story-ring"><div class="story-inner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 7.5a4.5 4.5 0 1 1 4.5 4.5M12 7.5A4.5 4.5 0 1 0 7.5 12M12 7.5V9m-4.5 3a4.5 4.5 0 1 0 4.5 4.5M7.5 12H9m7.5 0a4.5 4.5 0 1 1-4.5 4.5m4.5-4.5H15m-3 4.5V15"/><circle cx="12" cy="12" r="2"/></svg>
+          </div></div>
+          <span class="cat-label">ROSAS</span>
         </button>
 
-        <button onclick="filterCategory('sublimacion', this)" class="story-btn flex flex-col items-center gap-2 cursor-pointer group focus:outline-none">
-          <div class="story-ring">
-            <div class="w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] bg-white/95 rounded-full flex items-center justify-center border-2 border-white shadow-xl">
-              <i class="fas fa-mug-hot cat-icon text-lg md:text-xl"></i>
-            </div>
-          </div>
-          <span class="cat-label text-[10px] sm:text-xs font-bold text-white tracking-tight text-center drop-shadow-md leading-tight">SUBLIMACIÓN</span>
+        <button onclick="filterCategory('sublimacion', this)" class="story-btn">
+          <div class="story-ring"><div class="story-inner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/></svg>
+          </div></div>
+          <span class="cat-label">SUBLIMACIÓN</span>
         </button>
-
       </div>
     </div>
   </section>
@@ -421,93 +1466,70 @@
   <!-- ===================================================================== -->
   <!-- 4. CATÁLOGO DE PRODUCTOS Y BUSCADOR                                   -->
   <!-- ===================================================================== -->
-  <section id="catalogo" class="py-10 md:py-16 px-4 max-w-6xl mx-auto scroll-mt-20">
-    
-    <!-- BARRA DE BÚSQUEDA -->
-    <div class="bg-white p-4 sm:p-5 rounded-3xl border border-brand-200/80 shadow-lg shadow-brand-500/10 mb-8">
-      <div class="relative flex items-center">
-        <i class="fas fa-search text-brand-500 text-lg absolute left-4 pointer-events-none"></i>
+  <section id="catalogo" class="catalog-section">
+    <div class="search-box-card">
+      <div class="search-input-wrap">
+        <span class="search-icon-left">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
         <input 
           type="text" 
           id="searchInput" 
           oninput="buscarProductos(this.value)" 
           placeholder="Buscar productos (ej: fotos, desayuno, álbum, rosas...)" 
           autocomplete="off"
-          class="w-full pl-11 pr-11 py-3.5 bg-brand-50/60 hover:bg-brand-50 focus:bg-white text-gray-800 placeholder-gray-400 text-base rounded-2xl border border-brand-200 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 focus:outline-none transition-all"
         >
-        <button 
-          id="clearSearchBtn" 
-          onclick="limpiarBuscador()" 
-          aria-label="Limpiar búsqueda"
-          class="hidden absolute right-3 w-8 h-8 rounded-full bg-brand-100 hover:bg-brand-200 text-brand-700 items-center justify-center transition-colors cursor-pointer"
-        >
-          <i class="fas fa-times text-sm"></i>
+        <button id="clearSearchBtn" onclick="limpiarBuscador()" aria-label="Limpiar búsqueda">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
 
-      <!-- ETIQUETAS DE BÚSQUEDA RÁPIDA -->
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-3 pb-0.5">
-        <span class="text-[11px] font-bold text-gray-400 uppercase tracking-wider flex-shrink-0">Sugerencias:</span>
-        <button onclick="busquedaRapida('Fotos')" class="flex-shrink-0 px-3 py-1 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold border border-brand-200/70 transition-colors cursor-pointer">Fotos</button>
-        <button onclick="busquedaRapida('Álbum')" class="flex-shrink-0 px-3 py-1 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold border border-brand-200/70 transition-colors cursor-pointer">Álbumes</button>
-        <button onclick="busquedaRapida('Desayuno')" class="flex-shrink-0 px-3 py-1 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold border border-brand-200/70 transition-colors cursor-pointer">Desayunos</button>
-        <button onclick="busquedaRapida('Rosas')" class="flex-shrink-0 px-3 py-1 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold border border-brand-200/70 transition-colors cursor-pointer">Rosas</button>
-        <button onclick="busquedaRapida('Girasoles')" class="flex-shrink-0 px-3 py-1 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold border border-brand-200/70 transition-colors cursor-pointer">Girasoles</button>
-        <button onclick="busquedaRapida('Cajita')" class="flex-shrink-0 px-3 py-1 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold border border-brand-200/70 transition-colors cursor-pointer">Cajitas</button>
-        <button onclick="busquedaRapida('Mug')" class="flex-shrink-0 px-3 py-1 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold border border-brand-200/70 transition-colors cursor-pointer">Sublimación</button>
+      <div class="suggestions-row no-scrollbar">
+        <span class="suggestions-label">Sugerencias:</span>
+        <button onclick="busquedaRapida('Fotos')" class="suggestion-pill">Fotos</button>
+        <button onclick="busquedaRapida('Álbum')" class="suggestion-pill">Álbumes</button>
+        <button onclick="busquedaRapida('Desayuno')" class="suggestion-pill">Desayunos</button>
+        <button onclick="busquedaRapida('Rosas')" class="suggestion-pill">Rosas</button>
+        <button onclick="busquedaRapida('Girasoles')" class="suggestion-pill">Girasoles</button>
+        <button onclick="busquedaRapida('Cajita')" class="suggestion-pill">Cajitas</button>
+        <button onclick="busquedaRapida('Mug')" class="suggestion-pill">Sublimación</button>
       </div>
     </div>
 
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
-      <div>
-        <h2 class="text-xl sm:text-2xl font-bold text-gray-900">Nuestra Colección</h2>
-        <p class="text-xs sm:text-sm text-gray-500" id="categorySubtitle">Mostrando todos nuestros diseños exclusivos</p>
-      </div>
+    <div class="catalog-header">
+      <h2>Nuestra Colección</h2>
+      <p id="categorySubtitle">Mostrando todos nuestros diseños exclusivos</p>
     </div>
 
-    <!-- CONTENEDOR DINÁMICO DE PRODUCTOS -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6" id="productGrid">
-      <!-- Se llena dinámicamente con JavaScript -->
-    </div>
+    <div id="productGrid"></div>
   </section>
 
   <!-- ===================================================================== -->
   <!-- 5. MODAL DE DETALLE DEL PRODUCTO                                      -->
   <!-- ===================================================================== -->
-  <div id="descModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-sm transition-opacity">
-    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-brand-200 animate-[fadeInCard_0.25s_ease-out]">
-      
-      <!-- IMAGEN EN MODAL -->
-      <div class="relative w-full h-72 sm:h-80 bg-gradient-to-b from-brand-50 via-white to-brand-50/40 flex items-center justify-center p-3 flex-shrink-0 border-b border-brand-100 cursor-zoom-in" onclick="abrirZoomImagen()">
-        <img id="modalImg" src="" alt="Detalle Producto" class="product-photo-crisp max-w-full max-h-full w-auto h-auto object-contain rounded-xl shadow-sm">
-        
-        <button onclick="event.stopPropagation(); cerrarModal();" aria-label="Cerrar detalle" class="absolute top-3 right-3 w-10 h-10 rounded-full bg-white/95 hover:bg-white text-gray-800 flex items-center justify-center shadow-md border border-brand-100 transition-transform hover:scale-105 cursor-pointer">
-          <i class="fas fa-times text-lg"></i>
+  <div id="descModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-img-area" onclick="abrirZoomImagen()">
+        <img id="modalImg" src="" alt="Detalle Producto" class="product-photo-crisp">
+        <button onclick="event.stopPropagation(); cerrarModal();" aria-label="Cerrar detalle" class="modal-close-x">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
-
-        <span id="modalBadge" class="absolute top-3 left-3 bg-brand-500 text-white text-xs font-bold px-3.5 py-1 rounded-full shadow-md"></span>
-
-        <span class="absolute bottom-2.5 right-3 bg-white/95 text-gray-700 text-[11px] font-semibold px-3 py-1 rounded-full shadow border border-brand-200 flex items-center gap-1.5">
-          <i class="fas fa-expand-alt text-brand-500"></i> Ver foto completa
-        </span>
+        <span id="modalBadge" class="modal-tag-left"></span>
+        <span class="expand-badge">Ver foto completa</span>
       </div>
 
-      <!-- DESCRIPCIÓN COMPLETA -->
-      <div class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-3">
-        <div class="flex flex-wrap items-start justify-between gap-2 border-b border-brand-100 pb-3">
-          <h3 id="modalTitle" class="text-lg sm:text-xl font-extrabold text-gray-900 leading-tight"></h3>
-          <span id="modalPrice" class="inline-block bg-brand-50 text-brand-600 font-extrabold text-sm px-3.5 py-1 rounded-full border border-brand-200"></span>
+      <div class="modal-scroll-body">
+        <div class="modal-title-row">
+          <h3 id="modalTitle"></h3>
+          <span id="modalPrice" class="price-badge"></span>
         </div>
-        <div id="modalBody" class="text-sm text-gray-700 leading-relaxed whitespace-pre-line font-normal"></div>
+        <div id="modalBody" class="modal-desc-text"></div>
       </div>
 
-      <!-- BOTONES DEL MODAL -->
-      <div class="p-3.5 sm:p-4 bg-brand-50/80 border-t border-brand-100 flex items-center gap-2.5 flex-shrink-0">
-        <button onclick="cerrarModal()" class="px-4 sm:px-5 py-3 rounded-xl border border-gray-300 bg-white text-gray-700 font-semibold text-sm hover:bg-gray-50 transition-colors cursor-pointer">
-          Cerrar
-        </button>
-        <a id="modalWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 btn-brand-pink text-white text-center font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 text-sm">
-          <i class="fab fa-whatsapp text-lg"></i> Pedir por WhatsApp
+      <div class="modal-footer-bar">
+        <button onclick="cerrarModal()" class="btn-modal-close">Cerrar</button>
+        <a id="modalWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-brand-pink btn-modal-wa">
+          Pedir por WhatsApp
         </a>
       </div>
     </div>
@@ -516,69 +1538,56 @@
   <!-- ===================================================================== -->
   <!-- 6. VISOR DE FOTO EN PANTALLA COMPLETA (LIGHTBOX)                      -->
   <!-- ===================================================================== -->
-  <div id="photoLightbox" class="fixed inset-0 z-[120] hidden items-center justify-center p-3 sm:p-6 bg-black/95 backdrop-blur-md" onclick="cerrarZoomImagen()">
-    <button onclick="cerrarZoomImagen()" aria-label="Cerrar vista completa" class="absolute top-4 right-4 z-10 px-4 py-2.5 rounded-full bg-white/95 hover:bg-white text-gray-900 font-bold text-xs sm:text-sm flex items-center gap-2 shadow-xl cursor-pointer">
-      <i class="fas fa-times text-base text-brand-600"></i> Cerrar foto
+  <div id="photoLightbox" onclick="cerrarZoomImagen()">
+    <button onclick="cerrarZoomImagen()" aria-label="Cerrar vista completa" class="lightbox-close-btn">
+      ✕ Cerrar foto
     </button>
-    <div class="w-full h-full flex flex-col items-center justify-center gap-3" onclick="event.stopPropagation()">
-      <img id="lightboxImg" src="" alt="Foto en pantalla completa" class="product-photo-crisp max-w-[96vw] max-h-[82vh] w-auto h-auto object-contain rounded-2xl shadow-2xl">
-      <p id="lightboxCaption" class="text-white/90 text-xs sm:text-sm font-semibold text-center px-4"></p>
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="Foto en pantalla completa" class="product-photo-crisp">
+      <p id="lightboxCaption"></p>
     </div>
   </div>
 
   <!-- ===================================================================== -->
   <!-- 7. PIE DE PÁGINA ROSADO SUAVE                                         -->
   <!-- ===================================================================== -->
-  <footer id="contacto" class="relative overflow-hidden bg-gradient-to-br from-[#ffe4ed] via-[#ffd6e4] to-[#ffeaf1] border-t-2 border-brand-200/80">
-    <!-- Destellos suaves -->
-    <div class="absolute -top-16 -left-16 w-56 h-56 bg-brand-500/15 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-16 -right-16 w-64 h-64 bg-pink-400/20 rounded-full blur-3xl pointer-events-none"></div>
-
-    <div class="max-w-6xl mx-auto px-4 pt-9 pb-16 md:pb-9 relative z-10">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-        
-        <!-- Logo y eslogan -->
-        <div class="flex flex-col sm:flex-row items-center gap-3">
-          <div class="w-14 h-14 bg-gradient-to-br from-white via-brand-50 to-brand-100/70 rounded-2xl p-1.5 border-2 border-brand-200 shadow-md shadow-brand-500/15 flex items-center justify-center overflow-hidden">
-            <img src="logos/logo.PNG" alt="ValuArt Logo" class="w-full h-full object-contain mix-blend-multiply">
-          </div>
-          <div>
-            <span class="font-extrabold text-xl text-gray-800 tracking-tight block">Valu<span class="text-brand-600">Art</span></span>
-            <span class="text-xs font-medium text-brand-700/80">Inspiración & Arte Hecho a Mano</span>
-          </div>
+  <footer id="contacto">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="brand-logo-box">
+          <img src="logos/logo.PNG" alt="ValuArt Logo">
         </div>
-
-        <!-- Botones de contacto -->
-        <div class="flex flex-wrap items-center justify-center gap-3 text-sm font-semibold">
-          <a href="https://api.whatsapp.com/send?phone=573332564955&text=Hola%20ValuArt,%20me%20gustar%C3%ADa%20hacer%20una%20consulta" target="_blank" rel="noopener noreferrer" class="bg-white/85 hover:bg-white text-gray-800 hover:text-brand-600 px-4 py-2 rounded-full border border-brand-200/80 shadow-sm transition-all flex items-center gap-2">
-            <i class="fab fa-whatsapp text-base text-brand-500"></i> +57 333 256 4955
-          </a>
-          <a href="https://www.instagram.com/valuart_04?cnvx=MXh4cGp4ZnpwYXBreg==" target="_blank" rel="noopener noreferrer" class="bg-white/85 hover:bg-white text-gray-800 hover:text-brand-600 px-4 py-2 rounded-full border border-brand-200/80 shadow-sm transition-all flex items-center gap-2">
-            <i class="fab fa-instagram text-base text-brand-500"></i> @valuart_04
-          </a>
+        <div>
+          <span class="brand-name" style="display:block;">Valu<span>Art</span></span>
+          <span style="font-size:0.75rem; font-weight:600; color:rgba(200,59,104,0.85);">Inspiración & Arte Hecho a Mano</span>
         </div>
+      </div>
 
-        <!-- Derechos reservados -->
-        <div class="text-center md:text-right">
-          <p class="text-xs font-semibold text-brand-700/85">© ValuArt. Todos los derechos reservados.</p>
-          <p class="text-[11px] text-brand-700/65 mt-0.5">Detalles personalizados con amor ✨</p>
-        </div>
+      <div class="footer-socials">
+        <a href="https://api.whatsapp.com/send?phone=573332564955&text=Hola%20ValuArt,%20me%20gustar%C3%ADa%20hacer%20una%20consulta" target="_blank" rel="noopener noreferrer" class="footer-pill">
+          WhatsApp: +57 333 256 4955
+        </a>
+        <a href="https://www.instagram.com/valuart_04?cnvx=MXh4cGp4ZnpwYXBreg==" target="_blank" rel="noopener noreferrer" class="footer-pill">
+          Instagram: @valuart_04
+        </a>
+      </div>
+
+      <div class="footer-copy">
+        <p>© ValuArt. Todos los derechos reservados.</p>
+        <p>Detalles personalizados con amor ✨</p>
       </div>
     </div>
   </footer>
 
   <!-- BOTÓN FLOTANTE DE WHATSAPP -->
-  <a href="https://api.whatsapp.com/send?phone=573332564955&text=Hola%20ValuArt,%20quisiera%20hacer%20una%20consulta" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp" class="fixed bottom-5 right-5 z-30 w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-transform">
-    <i class="fab fa-whatsapp text-3xl"></i>
+  <a href="https://api.whatsapp.com/send?phone=573332564955&text=Hola%20ValuArt,%20quisiera%20hacer%20una%20consulta" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp" class="floating-wa-btn">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
   </a>
 
   <!-- ===================================================================== -->
   <!-- 8. LÓGICA JAVASCRIPT Y BASE DE DATOS DE PRODUCTOS                     -->
   <!-- ===================================================================== -->
   <script>
-    // -------------------------------------------------------------------------
-    // CONTROL DEL MENÚ MÓVIL
-    // -------------------------------------------------------------------------
     const menuBtn = document.getElementById('menuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
     const menuBackdrop = document.getElementById('menuBackdrop');
@@ -588,20 +1597,9 @@
       const isOpening = !mobileMenu.classList.contains('active');
       menuBtn.classList.toggle('menu-open', isOpening);
       mobileMenu.classList.toggle('active', isOpening);
-
-      if (isOpening) {
-        menuBackdrop.classList.remove('opacity-0', 'pointer-events-none');
-        menuBackdrop.classList.add('opacity-100', 'pointer-events-auto');
-        navbar.classList.add('bg-white', 'shadow-lg');
-        navbar.classList.remove('bg-white/85');
-        document.body.style.overflow = 'hidden';
-      } else {
-        menuBackdrop.classList.add('opacity-0', 'pointer-events-none');
-        menuBackdrop.classList.remove('opacity-100', 'pointer-events-auto');
-        navbar.classList.remove('bg-white', 'shadow-lg');
-        navbar.classList.add('bg-white/85');
-        document.body.style.overflow = '';
-      }
+      menuBackdrop.classList.toggle('active', isOpening);
+      navbar.classList.toggle('menu-active-nav', isOpening);
+      document.body.style.overflow = isOpening ? 'hidden' : '';
     }
 
     menuBtn.addEventListener('click', toggleMenu);
@@ -612,11 +1610,7 @@
       }
     });
 
-    // -------------------------------------------------------------------------
-    // CATÁLOGO COMPLETO DE PRODUCTOS (11 CATEGORÍAS)
-    // -------------------------------------------------------------------------
     const productos = [
-
       // 1. ÁLBUMES
       {
         categoria: 'albumes',
@@ -2005,9 +2999,6 @@ Precios por cantidad:
       }
     ];
 
-    // -------------------------------------------------------------------------
-    // VARIABLES DE ESTADO Y FUNCIONES PRINCIPALES
-    // -------------------------------------------------------------------------
     let categoriaActual = 'todos';
     let terminoBusqueda = '';
     let listaActualRenderizada = [];
@@ -2062,13 +3053,10 @@ Precios por cantidad:
 
       if (listaActualRenderizada.length === 0) {
         grid.innerHTML = `
-          <div class="col-span-full bg-white rounded-3xl p-8 sm:p-12 text-center border border-brand-200 shadow-sm">
-            <div class="w-16 h-16 rounded-full bg-brand-50 text-brand-500 flex items-center justify-center mx-auto mb-4">
-              <i class="fas fa-search text-2xl"></i>
-            </div>
-            <h3 class="text-lg font-bold text-gray-800 mb-1">No encontramos productos con "${terminoBusqueda}"</h3>
-            <p class="text-sm text-gray-500 mb-5">Intenta buscar con otra palabra como "fotos", "desayuno", "rosas" o "álbum".</p>
-            <button onclick="limpiarBuscador()" class="btn-brand-pink text-white font-semibold px-6 py-2.5 rounded-full text-sm cursor-pointer">
+          <div class="empty-state">
+            <h3 style="font-size:1.1rem; font-weight:800; margin-bottom:6px;">No encontramos productos con "${terminoBusqueda}"</h3>
+            <p style="font-size:0.85rem; color:#6b7280; margin-bottom:18px;">Intenta buscar con otra palabra como "fotos", "desayuno", "rosas" o "álbum".</p>
+            <button onclick="limpiarBuscador()" class="btn-brand-pink" style="padding:10px 24px; border-radius:9999px; font-size:0.875rem;">
               Ver todos los productos
             </button>
           </div>
@@ -2080,30 +3068,28 @@ Precios por cantidad:
         const waUrl = generarUrlWhatsApp(item);
 
         const card = document.createElement('div');
-        card.className = 'product-card fade-in-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-brand-100 flex flex-col';
+        card.className = 'product-card';
         card.innerHTML = `
-          <div class="relative w-full h-72 bg-gradient-to-b from-brand-50/70 via-white to-brand-50/40 flex items-center justify-center p-3 border-b border-brand-100/70 cursor-pointer group" onclick="abrirModal(${index})">
-            <img src="${item.imagen}" alt="${item.titulo}" loading="lazy" class="product-photo-crisp max-w-full max-h-full w-auto h-auto object-contain rounded-xl shadow-sm transition-transform duration-300 group-hover:scale-[1.03]">
-            <span class="absolute bottom-2.5 right-2.5 bg-white/90 text-gray-600 text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-sm border border-brand-100 flex items-center gap-1 opacity-90 group-hover:text-brand-600">
-              <i class="fas fa-expand-alt text-brand-500"></i> Ampliar
-            </span>
+          <div class="card-img-box" onclick="abrirModal(${index})">
+            <img src="${item.imagen}" alt="${item.titulo}" loading="lazy" class="product-photo-crisp">
+            <span class="expand-badge">Ampliar</span>
           </div>
 
-          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+          <div class="card-body">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="bg-brand-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">${item.etiqueta}</span>
-                <span class="bg-brand-50 text-brand-600 text-xs font-extrabold px-2.5 py-0.5 rounded-full border border-brand-200">${item.precio}</span>
+              <div class="card-meta">
+                <span class="tag-badge">${item.etiqueta}</span>
+                <span class="price-badge">${item.precio}</span>
               </div>
-              <h3 class="font-bold text-gray-800 text-base sm:text-lg mb-1.5 leading-snug">${item.titulo}</h3>
-              <p class="text-gray-500 text-xs sm:text-sm mb-4 line-clamp-2">${item.resumen}</p>
+              <h3 class="card-title">${item.titulo}</h3>
+              <p class="card-summary">${item.resumen}</p>
             </div>
-            <div class="flex flex-col gap-2 pt-1">
-              <button onclick="abrirModal(${index})" class="w-full bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-semibold py-2.5 rounded-xl text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer">
-                <i class="fas fa-align-left text-brand-500"></i> Ver foto y descripción
+            <div class="card-actions">
+              <button onclick="abrirModal(${index})" class="btn-card-detail">
+                Ver foto y descripción
               </button>
-              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="w-full btn-brand-pink text-white text-center font-semibold py-2.5 rounded-xl text-sm flex items-center justify-center gap-2">
-                <i class="fab fa-whatsapp text-base"></i> Pedir por WhatsApp
+              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-brand-pink btn-card-wa">
+                Pedir por WhatsApp
               </a>
             </div>
           </div>
@@ -2112,19 +3098,10 @@ Precios por cantidad:
       });
     }
 
-    // -------------------------------------------------------------------------
-    // BUSCADOR Y FILTROS
-    // -------------------------------------------------------------------------
     function buscarProductos(valor) {
       terminoBusqueda = valor;
       const clearBtn = document.getElementById('clearSearchBtn');
-      if (valor.trim().length > 0) {
-        clearBtn.classList.remove('hidden');
-        clearBtn.classList.add('flex');
-      } else {
-        clearBtn.classList.add('hidden');
-        clearBtn.classList.remove('flex');
-      }
+      clearBtn.classList.toggle('visible', valor.trim().length > 0);
       renderProductos();
     }
 
@@ -2143,35 +3120,22 @@ Precios por cantidad:
 
     function filterCategory(cat, btnEl) {
       categoriaActual = cat;
-
       const input = document.getElementById('searchInput');
       if (input && input.value.trim() !== '') {
         input.value = '';
         terminoBusqueda = '';
-        const clearBtn = document.getElementById('clearSearchBtn');
-        clearBtn.classList.add('hidden');
-        clearBtn.classList.remove('flex');
+        document.getElementById('clearSearchBtn').classList.remove('visible');
       }
 
-      document.querySelectorAll('.story-btn').forEach(btn => {
-        btn.classList.remove('active-cat');
-      });
-
-      if (btnEl) {
-        btnEl.classList.add('active-cat');
-      }
+      document.querySelectorAll('.story-btn').forEach(btn => btn.classList.remove('active-cat'));
+      if (btnEl) btnEl.classList.add('active-cat');
 
       renderProductos();
 
       const catalogoSection = document.getElementById('catalogo');
-      if (catalogoSection) {
-        catalogoSection.scrollIntoView({ behavior: 'smooth' });
-      }
+      if (catalogoSection) catalogoSection.scrollIntoView({ behavior: 'smooth' });
     }
 
-    // -------------------------------------------------------------------------
-    // MODALES Y VISOR DE IMÁGENES
-    // -------------------------------------------------------------------------
     function abrirModal(index) {
       const item = listaActualRenderizada[index];
       if (!item) return;
@@ -2184,16 +3148,12 @@ Precios por cantidad:
       document.getElementById('modalBody').textContent = item.descripcionCompleta;
       document.getElementById('modalWaBtn').href = generarUrlWhatsApp(item);
 
-      const modal = document.getElementById('descModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      document.getElementById('descModal').classList.add('open');
       document.body.style.overflow = 'hidden';
     }
 
     function cerrarModal() {
-      const modal = document.getElementById('descModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      document.getElementById('descModal').classList.remove('open');
       document.body.style.overflow = '';
     }
 
@@ -2201,15 +3161,11 @@ Precios por cantidad:
       if (!itemModalActual) return;
       document.getElementById('lightboxImg').src = itemModalActual.imagen;
       document.getElementById('lightboxCaption').textContent = `${itemModalActual.titulo} • ${itemModalActual.precio}`;
-      const lightbox = document.getElementById('photoLightbox');
-      lightbox.classList.remove('hidden');
-      lightbox.classList.add('flex');
+      document.getElementById('photoLightbox').classList.add('open');
     }
 
     function cerrarZoomImagen() {
-      const lightbox = document.getElementById('photoLightbox');
-      lightbox.classList.add('hidden');
-      lightbox.classList.remove('flex');
+      document.getElementById('photoLightbox').classList.remove('open');
     }
 
     document.getElementById('descModal').addEventListener('click', function(e) {
@@ -2220,9 +3176,9 @@ Precios por cantidad:
       if (e.key === 'Escape') {
         const lightbox = document.getElementById('photoLightbox');
         const descModal = document.getElementById('descModal');
-        if (!lightbox.classList.contains('hidden')) {
+        if (lightbox.classList.contains('open')) {
           cerrarZoomImagen();
-        } else if (!descModal.classList.contains('hidden')) {
+        } else if (descModal.classList.contains('open')) {
           cerrarModal();
         } else if (mobileMenu.classList.contains('active')) {
           toggleMenu();
@@ -2230,9 +3186,6 @@ Precios por cantidad:
       }
     });
 
-    // -------------------------------------------------------------------------
-    // INICIALIZACIÓN
-    // -------------------------------------------------------------------------
     document.addEventListener('DOMContentLoaded', () => {
       renderProductos();
     });
